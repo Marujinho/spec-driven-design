@@ -64,6 +64,8 @@ Nothing here is advisory. A precondition that fails stops the deploy; the output
 
    Write the deploy record in the `artifacts` directory (CLAUDE.md § Artifacts), same stem as the PRD: `user-invite-flow-prd.md` → `user-invite-flow-deploy.md`. A PRD that came from a URL or the conversation has no stem — derive one from its name, kebab-case. It's the input to `/monitor-work`.
 
+8. **Close the worktree.** If this work was built in a POC worktree (`/create-poc --list` shows it as `merged — close me`), invoke `/create-poc --close {name}` — the principal is updated and the worktree, its branch and its port go away. Work that didn't start as a POC has nothing to close.
+
 ## Output
 
 ```markdown
