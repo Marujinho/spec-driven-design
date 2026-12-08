@@ -1,0 +1,248 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "/implement-work: um ciclo por tarefa do plano",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "backend": {
+     "label": "Passo da skill"
+    },
+    "database": {
+     "label": "Arquivo do pipeline"
+    },
+    "security": {
+     "label": "Aprovação de uma pessoa"
+    },
+    "external": {
+     "label": "Entrada ou próximo stage"
+    },
+    "messagebus": {
+     "label": "Subagents"
+    },
+    "cloud": {
+     "label": "A skill para"
+    }
+   }
+  },
+  "output": "docs/diagrams/implement-work.html"
+ },
+ "lanes": [
+  {
+   "id": "stop",
+   "label": "Paradas",
+   "variant": "exception"
+  },
+  {
+   "id": "main",
+   "label": "/implement-work"
+  },
+  {
+   "id": "io",
+   "label": "Entrada e saída"
+  }
+ ],
+ "mainPath": [
+  "plano",
+  "resolver",
+  "baseline",
+  "tarefa",
+  "validar",
+  "commit",
+  "fechar",
+  "plano2"
+ ],
+ "nodes": [
+  {
+   "id": "sem_aprov",
+   "lane": "stop",
+   "col": 0,
+   "type": "cloud",
+   "label": "Plano sem aprovação",
+   "sublabel": "para",
+   "icon": "stop"
+  },
+  {
+   "id": "desvio",
+   "lane": "stop",
+   "col": 2,
+   "type": "cloud",
+   "label": "Desvio grande",
+   "sublabel": "para e pergunta",
+   "icon": "stop"
+  },
+  {
+   "id": "resolver",
+   "lane": "main",
+   "col": 0,
+   "type": "backend",
+   "label": "Resolver o plano",
+   "sublabel": "acha lint, tipos e testes"
+  },
+  {
+   "id": "baseline",
+   "lane": "main",
+   "col": 1,
+   "type": "backend",
+   "label": "Baseline e branch",
+   "sublabel": "registra o que já falha"
+  },
+  {
+   "id": "tarefa",
+   "lane": "main",
+   "col": 2,
+   "type": "backend",
+   "label": "Fazer uma tarefa",
+   "sublabel": "mudança + testes"
+  },
+  {
+   "id": "validar",
+   "lane": "main",
+   "col": 3,
+   "type": "backend",
+   "label": "Validar",
+   "sublabel": "check, lint, tipos, testes"
+  },
+  {
+   "id": "commit",
+   "lane": "main",
+   "col": 4,
+   "type": "backend",
+   "label": "Commit",
+   "sublabel": "um por tarefa"
+  },
+  {
+   "id": "fechar",
+   "lane": "main",
+   "col": 5,
+   "type": "backend",
+   "label": "Fechar",
+   "sublabel": "verificação + DoD"
+  },
+  {
+   "id": "plano",
+   "lane": "io",
+   "col": 0,
+   "type": "database",
+   "label": "{feature}-plan.md",
+   "sublabel": "aprovado"
+  },
+  {
+   "id": "review",
+   "lane": "io",
+   "col": 4,
+   "type": "external",
+   "label": "/review-work",
+   "sublabel": "próximo stage"
+  },
+  {
+   "id": "plano2",
+   "lane": "io",
+   "col": 5,
+   "type": "database",
+   "label": "Plano atualizado",
+   "sublabel": "+ seção Implementation"
+  }
+ ],
+ "edges": [
+  {
+   "id": "plano-resolver",
+   "from": "plano",
+   "to": "resolver"
+  },
+  {
+   "id": "resolver-baseline",
+   "from": "resolver",
+   "to": "baseline"
+  },
+  {
+   "id": "baseline-tarefa",
+   "from": "baseline",
+   "to": "tarefa"
+  },
+  {
+   "id": "tarefa-validar",
+   "from": "tarefa",
+   "to": "validar"
+  },
+  {
+   "id": "validar-commit",
+   "from": "validar",
+   "to": "commit"
+  },
+  {
+   "id": "commit-fechar",
+   "from": "commit",
+   "to": "fechar",
+   "label": "acabaram as tarefas"
+  },
+  {
+   "id": "resolver-sem_aprov",
+   "from": "resolver",
+   "to": "sem_aprov",
+   "label": "não aprovado",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "tarefa-desvio",
+   "from": "tarefa",
+   "to": "desvio",
+   "label": "muda a abordagem",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "commit-tarefa",
+   "from": "commit",
+   "to": "tarefa",
+   "label": "próxima tarefa",
+   "variant": "dashed",
+   "role": "return"
+  },
+  {
+   "id": "fechar-plano2",
+   "from": "fechar",
+   "to": "plano2",
+   "label": "anexa",
+   "variant": "emphasis"
+  },
+  {
+   "id": "plano2-review",
+   "from": "plano2",
+   "to": "review",
+   "label": "entrega"
+  }
+ ],
+ "groups": [
+  {
+   "id": "ciclo",
+   "label": "Repete para cada tarefa",
+   "lane": "main",
+   "fromCol": 2,
+   "toCol": 4,
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "Árvore sempre verde",
+   "items": [
+    "Validação vermelha volta para a mesma tarefa, nunca avança",
+    "Falha herdada do baseline é registrada, não corrigida em silêncio"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "O plano é o escopo",
+   "items": [
+    "O que não está no plano não entra no diff",
+    "Desvio pequeno é anotado na tarefa; desvio grande para a execução"
+   ]
+  }
+ ]
+}

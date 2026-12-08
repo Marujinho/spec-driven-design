@@ -1,0 +1,244 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "/review-work: um subagent de contexto limpo por check",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "backend": {
+     "label": "Passo da skill"
+    },
+    "database": {
+     "label": "Arquivo do pipeline"
+    },
+    "security": {
+     "label": "Aprovação de uma pessoa"
+    },
+    "external": {
+     "label": "Entrada ou próximo stage"
+    },
+    "messagebus": {
+     "label": "Subagents"
+    },
+    "cloud": {
+     "label": "A skill para"
+    }
+   }
+  },
+  "output": "docs/diagrams/review-work.html"
+ },
+ "lanes": [
+  {
+   "id": "subs",
+   "label": "Subagents de contexto limpo · Opus 5.5 ou --model"
+  },
+  {
+   "id": "main",
+   "label": "/review-work"
+  },
+  {
+   "id": "io",
+   "label": "Entrada e saída"
+  }
+ ],
+ "mainPath": [
+  "branch",
+  "mudou",
+  "disparar",
+  "verificar",
+  "corrigir",
+  "gravar",
+  "arquivo"
+ ],
+ "nodes": [
+  {
+   "id": "c1",
+   "lane": "subs",
+   "col": 1,
+   "type": "messagebus",
+   "label": "Código",
+   "sublabel": "testes, leitura, lógica, performance"
+  },
+  {
+   "id": "c2",
+   "lane": "subs",
+   "col": 2,
+   "type": "messagebus",
+   "label": "Estrutura e regras",
+   "sublabel": "autorização, convenções, OWASP"
+  },
+  {
+   "id": "c3",
+   "lane": "subs",
+   "col": 3,
+   "type": "messagebus",
+   "label": "Se aplicável",
+   "sublabel": "i18n, responsivo, Figma, PR, extras"
+  },
+  {
+   "id": "mudou",
+   "lane": "main",
+   "col": 0,
+   "type": "backend",
+   "label": "Achar o que mudou",
+   "sublabel": "branch inteira; PR? Figma?"
+  },
+  {
+   "id": "disparar",
+   "lane": "main",
+   "col": 1,
+   "type": "backend",
+   "label": "Disparar os checks",
+   "sublabel": "um subagent por check"
+  },
+  {
+   "id": "verificar",
+   "lane": "main",
+   "col": 3,
+   "type": "backend",
+   "label": "Verificar os achados",
+   "sublabel": "cada um conferido no código"
+  },
+  {
+   "id": "corrigir",
+   "lane": "main",
+   "col": 4,
+   "type": "backend",
+   "label": "Corrigir",
+   "sublabel": "Critical e High"
+  },
+  {
+   "id": "gravar",
+   "lane": "main",
+   "col": 5,
+   "type": "backend",
+   "label": "Gravar e reportar",
+   "sublabel": "PASS · WITH NOTES · FAIL"
+  },
+  {
+   "id": "branch",
+   "lane": "io",
+   "col": 0,
+   "type": "external",
+   "label": "Branch implementada",
+   "sublabel": "PRD opcional"
+  },
+  {
+   "id": "deploy",
+   "lane": "io",
+   "col": 4,
+   "type": "external",
+   "label": "/deploy-work",
+   "sublabel": "commit, PR e deploy"
+  },
+  {
+   "id": "arquivo",
+   "lane": "io",
+   "col": 5,
+   "type": "database",
+   "label": "{feature}-review.md",
+   "sublabel": "em docs/work/"
+  }
+ ],
+ "edges": [
+  {
+   "id": "branch-mudou",
+   "from": "branch",
+   "to": "mudou"
+  },
+  {
+   "id": "mudou-disparar",
+   "from": "mudou",
+   "to": "disparar"
+  },
+  {
+   "id": "disparar-verificar",
+   "from": "disparar",
+   "to": "verificar",
+   "label": "achados"
+  },
+  {
+   "id": "verificar-corrigir",
+   "from": "verificar",
+   "to": "corrigir"
+  },
+  {
+   "id": "corrigir-gravar",
+   "from": "corrigir",
+   "to": "gravar",
+   "label": "limpo"
+  },
+  {
+   "id": "disparar-c1",
+   "from": "disparar",
+   "to": "c1",
+   "label": "brief",
+   "variant": "dashed",
+   "role": "async"
+  },
+  {
+   "id": "disparar-c2",
+   "from": "disparar",
+   "to": "c2",
+   "variant": "dashed",
+   "role": "async"
+  },
+  {
+   "id": "disparar-c3",
+   "from": "disparar",
+   "to": "c3",
+   "variant": "dashed",
+   "role": "async"
+  },
+  {
+   "id": "corrigir-disparar",
+   "from": "corrigir",
+   "to": "disparar",
+   "label": "re-dispara o check",
+   "variant": "dashed",
+   "role": "return"
+  },
+  {
+   "id": "gravar-arquivo",
+   "from": "gravar",
+   "to": "arquivo",
+   "label": "grava",
+   "variant": "emphasis"
+  },
+  {
+   "id": "arquivo-deploy",
+   "from": "arquivo",
+   "to": "deploy",
+   "label": "veredito"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "violet",
+   "title": "Isolamento",
+   "items": [
+    "Cada subagent recebe só o diff, o PRD e o brief do seu check",
+    "Subagents leem e reportam; quem corrige é o orquestrador"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Checks condicionais",
+   "items": [
+    "Figma: se a task referencia um design, cada frame é comparado com a tela renderizada",
+    "PR anterior: se a branch já tem PR, cada comentário ganha um status com evidência"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Veredito",
+   "items": [
+    "Critical ou High aberto é FAIL",
+    "Não commita nem abre PR: isso é do /deploy-work"
+   ]
+  }
+ ]
+}

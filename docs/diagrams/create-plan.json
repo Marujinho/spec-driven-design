@@ -1,0 +1,224 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "/create-plan: do PRD aprovado ao plano de tarefas",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "backend": {
+     "label": "Passo da skill"
+    },
+    "database": {
+     "label": "Arquivo do pipeline"
+    },
+    "security": {
+     "label": "Aprovação de uma pessoa"
+    },
+    "external": {
+     "label": "Entrada ou próximo stage"
+    },
+    "messagebus": {
+     "label": "Subagents"
+    },
+    "cloud": {
+     "label": "A skill para"
+    }
+   }
+  },
+  "output": "docs/diagrams/create-plan.html"
+ },
+ "lanes": [
+  {
+   "id": "stop",
+   "label": "Paradas",
+   "variant": "exception"
+  },
+  {
+   "id": "main",
+   "label": "/create-plan"
+  },
+  {
+   "id": "io",
+   "label": "Entrada e saída"
+  }
+ ],
+ "mainPath": [
+  "prd",
+  "resolver",
+  "entender",
+  "desenhar",
+  "verificar",
+  "escrever",
+  "arquivo"
+ ],
+ "nodes": [
+  {
+   "id": "nao_pronto",
+   "lane": "stop",
+   "col": 0,
+   "type": "cloud",
+   "label": "PRD não está pronto",
+   "sublabel": "BLOCKED ou sem aprovação",
+   "icon": "stop"
+  },
+  {
+   "id": "resolver",
+   "lane": "main",
+   "col": 0,
+   "type": "backend",
+   "label": "Resolver o PRD",
+   "sublabel": "requisitos, segurança, release"
+  },
+  {
+   "id": "entender",
+   "lane": "main",
+   "col": 1,
+   "type": "backend",
+   "label": "Entender o código",
+   "sublabel": "caminho de uma request"
+  },
+  {
+   "id": "desenhar",
+   "lane": "main",
+   "col": 2,
+   "type": "backend",
+   "label": "Desenhar",
+   "sublabel": "pesa 2+ abordagens, escolhe 1"
+  },
+  {
+   "id": "verificar",
+   "lane": "main",
+   "col": 3,
+   "type": "backend",
+   "label": "Verificar no código",
+   "sublabel": "todo Must tem tarefa"
+  },
+  {
+   "id": "escrever",
+   "lane": "main",
+   "col": 4,
+   "type": "backend",
+   "label": "Escrever o plano",
+   "sublabel": "arquivos, padrão, testes, check"
+  },
+  {
+   "id": "prd",
+   "lane": "io",
+   "col": 0,
+   "type": "database",
+   "label": "{feature}-prd.md",
+   "sublabel": "aprovado"
+  },
+  {
+   "id": "impl",
+   "lane": "io",
+   "col": 2,
+   "type": "external",
+   "label": "/implement-work",
+   "sublabel": "próximo stage"
+  },
+  {
+   "id": "aprov",
+   "lane": "io",
+   "col": 3,
+   "type": "security",
+   "label": "Pessoa aprova o plano",
+   "sublabel": "--auto pula a aprovação",
+   "icon": "person"
+  },
+  {
+   "id": "arquivo",
+   "lane": "io",
+   "col": 4,
+   "type": "database",
+   "label": "{feature}-plan.md",
+   "sublabel": "em docs/work/"
+  }
+ ],
+ "edges": [
+  {
+   "id": "prd-resolver",
+   "from": "prd",
+   "to": "resolver"
+  },
+  {
+   "id": "resolver-entender",
+   "from": "resolver",
+   "to": "entender"
+  },
+  {
+   "id": "entender-desenhar",
+   "from": "entender",
+   "to": "desenhar"
+  },
+  {
+   "id": "desenhar-verificar",
+   "from": "desenhar",
+   "to": "verificar"
+  },
+  {
+   "id": "verificar-escrever",
+   "from": "verificar",
+   "to": "escrever"
+  },
+  {
+   "id": "resolver-nao_pronto",
+   "from": "resolver",
+   "to": "nao_pronto",
+   "label": "não pronto",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "escrever-arquivo",
+   "from": "escrever",
+   "to": "arquivo",
+   "label": "grava",
+   "variant": "emphasis"
+  },
+  {
+   "id": "arquivo-aprov",
+   "from": "arquivo",
+   "to": "aprov",
+   "label": "apresenta"
+  },
+  {
+   "id": "aprov-impl",
+   "from": "aprov",
+   "to": "impl",
+   "label": "aprovado",
+   "variant": "emphasis"
+  }
+ ],
+ "groups": [
+  {
+   "id": "ro",
+   "label": "Somente leitura até a aprovação",
+   "lane": "main",
+   "fromCol": 0,
+   "toCol": 4,
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "O que é uma tarefa",
+   "items": [
+    "Arquivos, padrão a espelhar com file:line, testes e comando de check",
+    "Pequena o bastante para validar sozinha e deixar a árvore verde"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Regras",
+   "items": [
+    "Uma abordagem escolhida; as alternativas ficam na tabela de decisões",
+    "Plano rejeitado é revisado, nunca reapresentado igual"
+   ]
+  }
+ ]
+}

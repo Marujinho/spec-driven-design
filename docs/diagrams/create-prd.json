@@ -1,0 +1,245 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "/create-prd: da tarefa ao PRD aprovado",
+  "locale": "pt-BR",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "backend": {
+     "label": "Passo da skill"
+    },
+    "database": {
+     "label": "Arquivo do pipeline"
+    },
+    "security": {
+     "label": "Aprovação de uma pessoa"
+    },
+    "external": {
+     "label": "Entrada ou próximo stage"
+    },
+    "messagebus": {
+     "label": "Subagents"
+    },
+    "cloud": {
+     "label": "A skill para"
+    }
+   }
+  },
+  "output": "docs/diagrams/create-prd.html"
+ },
+ "lanes": [
+  {
+   "id": "stop",
+   "label": "Paradas",
+   "variant": "exception"
+  },
+  {
+   "id": "main",
+   "label": "/create-prd"
+  },
+  {
+   "id": "io",
+   "label": "Entrada e saída"
+  }
+ ],
+ "mainPath": [
+  "tarefa",
+  "ler",
+  "codebase",
+  "produto",
+  "seguranca",
+  "perguntar",
+  "escrever",
+  "arquivo"
+ ],
+ "nodes": [
+  {
+   "id": "nao_abriu",
+   "lane": "stop",
+   "col": 0,
+   "type": "cloud",
+   "label": "Fonte não abriu",
+   "sublabel": "para, não adivinha",
+   "icon": "stop"
+  },
+  {
+   "id": "blocked",
+   "lane": "stop",
+   "col": 4,
+   "type": "cloud",
+   "label": "BLOCKED",
+   "sublabel": "lista as perguntas",
+   "icon": "stop"
+  },
+  {
+   "id": "ler",
+   "lane": "main",
+   "col": 0,
+   "type": "backend",
+   "label": "Ler a tarefa",
+   "sublabel": "problema e usuário"
+  },
+  {
+   "id": "codebase",
+   "lane": "main",
+   "col": 1,
+   "type": "backend",
+   "label": "Ler o codebase",
+   "sublabel": "convenções, file:line"
+  },
+  {
+   "id": "produto",
+   "lane": "main",
+   "col": 2,
+   "type": "backend",
+   "label": "Definir o produto",
+   "sublabel": "metas, FR, NFR, lacunas"
+  },
+  {
+   "id": "seguranca",
+   "lane": "main",
+   "col": 3,
+   "type": "backend",
+   "label": "Segurança",
+   "sublabel": "OWASP, autorização"
+  },
+  {
+   "id": "perguntar",
+   "lane": "main",
+   "col": 4,
+   "type": "backend",
+   "label": "Perguntar uma vez",
+   "sublabel": "evita retrabalho"
+  },
+  {
+   "id": "escrever",
+   "lane": "main",
+   "col": 5,
+   "type": "backend",
+   "label": "Escrever o PRD",
+   "sublabel": "o quê, não o como"
+  },
+  {
+   "id": "tarefa",
+   "lane": "io",
+   "col": 0,
+   "type": "external",
+   "label": "Tarefa",
+   "sublabel": "arquivo, URL ou texto"
+  },
+  {
+   "id": "plan",
+   "lane": "io",
+   "col": 3,
+   "type": "external",
+   "label": "/create-plan",
+   "sublabel": "próximo stage"
+  },
+  {
+   "id": "aprov",
+   "lane": "io",
+   "col": 4,
+   "type": "security",
+   "label": "Pessoa aprova",
+   "sublabel": "--auto pula",
+   "icon": "person"
+  },
+  {
+   "id": "arquivo",
+   "lane": "io",
+   "col": 5,
+   "type": "database",
+   "label": "{feature}-prd.md",
+   "sublabel": "em docs/work/"
+  }
+ ],
+ "edges": [
+  {
+   "id": "tarefa-ler",
+   "from": "tarefa",
+   "to": "ler"
+  },
+  {
+   "id": "ler-codebase",
+   "from": "ler",
+   "to": "codebase"
+  },
+  {
+   "id": "codebase-produto",
+   "from": "codebase",
+   "to": "produto"
+  },
+  {
+   "id": "produto-seguranca",
+   "from": "produto",
+   "to": "seguranca"
+  },
+  {
+   "id": "seguranca-perguntar",
+   "from": "seguranca",
+   "to": "perguntar"
+  },
+  {
+   "id": "perguntar-escrever",
+   "from": "perguntar",
+   "to": "escrever"
+  },
+  {
+   "id": "ler-nao_abriu",
+   "from": "ler",
+   "to": "nao_abriu",
+   "label": "não abriu",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "perguntar-blocked",
+   "from": "perguntar",
+   "to": "blocked",
+   "label": "sem resposta",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "escrever-arquivo",
+   "from": "escrever",
+   "to": "arquivo",
+   "label": "grava",
+   "variant": "emphasis"
+  },
+  {
+   "id": "arquivo-aprov",
+   "from": "arquivo",
+   "to": "aprov",
+   "label": "READY"
+  },
+  {
+   "id": "aprov-plan",
+   "from": "aprov",
+   "to": "plan",
+   "label": "aprovado",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "O que entra no PRD",
+   "items": [
+    "Requisitos numerados, com prioridade e critério de aceite",
+    "Uma linha por categoria de cada standard, com requisito e teste"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Onde para",
+   "items": [
+    "Pergunta bloqueante sem resposta vira BLOCKED, mesmo com --auto",
+    "Só escreve em docs/work/: o hook bloqueia o resto"
+   ]
+  }
+ ]
+}

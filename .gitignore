@@ -4,3 +4,6 @@
 .claude/audit/
 .claude/settings.local.json
 __pycache__/
+
+# archify working files; the delivered diagrams live in docs/diagrams/
+.archify/
