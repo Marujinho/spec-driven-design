@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "/create-prd: da tarefa ao PRD aprovado",
+  "title": "/create-prd: da tarefa ao PRD aprovado, com o que cada passo vai atrás",
   "locale": "pt-BR",
   "quality_profile": "showcase",
   "legend": {
@@ -25,6 +25,9 @@
     },
     "cloud": {
      "label": "A skill para"
+    },
+    "frontend": {
+     "label": "Detalhe: o que cobre"
     }
    }
   },
@@ -45,8 +48,16 @@
    "label": "/create-prd"
   },
   {
+   "id": "seg",
+   "label": "Passada de segurança · linha a linha, sem pular"
+  },
+  {
    "id": "io",
    "label": "Entrada e saída"
+  },
+  {
+   "id": "secoes",
+   "label": "O que vai no PRD · 19 seções"
   }
  ],
  "mainPath": [
@@ -100,7 +111,7 @@
    "col": 2,
    "type": "backend",
    "label": "Definir o produto",
-   "sublabel": "metas, FR, NFR, lacunas"
+   "sublabel": "metas, histórias, FR e NFR"
   },
   {
    "id": "seguranca",
@@ -108,7 +119,7 @@
    "col": 3,
    "type": "backend",
    "label": "Segurança",
-   "sublabel": "OWASP, autorização"
+   "sublabel": "cada padrão, linha a linha"
   },
   {
    "id": "perguntar",
@@ -190,6 +201,86 @@
    "type": "messagebus",
    "label": "Dependências",
    "sublabel": "serviços externos"
+  },
+  {
+   "id": "g-owasp",
+   "lane": "seg",
+   "col": 1,
+   "type": "frontend",
+   "label": "OWASP Top 10:2025",
+   "sublabel": "10 categorias: aplica? como testa?"
+  },
+  {
+   "id": "g-std",
+   "lane": "seg",
+   "col": 2,
+   "type": "frontend",
+   "label": "Padrões extras",
+   "sublabel": "--standard: LGPD, HIPAA, ISO"
+  },
+  {
+   "id": "g-authz",
+   "lane": "seg",
+   "col": 3,
+   "type": "frontend",
+   "label": "Matriz de autorização",
+   "sublabel": "uma linha por rota que lê ou grava"
+  },
+  {
+   "id": "g-risco",
+   "lane": "seg",
+   "col": 4,
+   "type": "frontend",
+   "label": "Controles em risco",
+   "sublabel": "o que a mudança enfraquece; PII"
+  },
+  {
+   "id": "p-prob",
+   "lane": "secoes",
+   "col": 0,
+   "type": "frontend",
+   "label": "Problema e metas",
+   "sublabel": "§1–4: métrica, alvo, personas"
+  },
+  {
+   "id": "p-req",
+   "lane": "secoes",
+   "col": 1,
+   "type": "frontend",
+   "label": "Requisitos",
+   "sublabel": "§5–10: FR, NFR, aceite, DoD"
+  },
+  {
+   "id": "p-tec",
+   "lane": "secoes",
+   "col": 2,
+   "type": "frontend",
+   "label": "Contexto técnico",
+   "sublabel": "§11: convenções, blast radius"
+  },
+  {
+   "id": "p-seg",
+   "lane": "secoes",
+   "col": 3,
+   "type": "frontend",
+   "label": "Segurança",
+   "sublabel": "§12: tabelas e matriz"
+  },
+  {
+   "id": "p-risc",
+   "lane": "secoes",
+   "col": 4,
+   "type": "frontend",
+   "label": "Riscos e premissas",
+   "sublabel": "§13–16: perguntas abertas"
+  },
+  {
+   "id": "p-rel",
+   "lane": "secoes",
+   "col": 5,
+   "type": "frontend",
+   "label": "Testes e release",
+   "sublabel": "§17–19: flag, rollback"
   }
  ],
  "edges": [
@@ -266,15 +357,32 @@
    "variant": "dashed",
    "role": "async",
    "label": "uma frente para cada"
+  },
+  {
+   "id": "seguranca-g-authz",
+   "from": "seguranca",
+   "to": "g-authz",
+   "variant": "dashed",
+   "role": "async",
+   "label": "percorre cada linha"
+  },
+  {
+   "id": "arquivo-p-rel",
+   "from": "arquivo",
+   "to": "p-rel",
+   "variant": "dashed",
+   "role": "async",
+   "label": "contém"
   }
  ],
  "cards": [
   {
    "dot": "cyan",
-   "title": "O que entra no PRD",
+   "title": "O que cada passo vai atrás",
    "items": [
-    "Requisitos numerados, com prioridade e critério de aceite",
-    "Uma linha por categoria de cada standard, com requisito e teste"
+    "Tarefa: o problema, o usuário e o resultado que se quer, não só a feature pedida",
+    "Codebase: stack, convenções e regras de arquitetura, cada uma com file:line",
+    "Lacunas: cada item é conhecido, inferido ou faltando; não pergunta o que o código responde"
    ]
   },
   {
@@ -301,6 +409,22 @@
    "lane": "subs",
    "fromCol": 1,
    "toCol": 4,
+   "variant": "dashed"
+  },
+  {
+   "id": "g-seg",
+   "label": "cada linha vira requisito + teste",
+   "lane": "seg",
+   "fromCol": 1,
+   "toCol": 4,
+   "variant": "dashed"
+  },
+  {
+   "id": "g-sec",
+   "label": "o quê e por quê, nunca o como",
+   "lane": "secoes",
+   "fromCol": 0,
+   "toCol": 5,
    "variant": "dashed"
   }
  ]

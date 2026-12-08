@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "/create-plan: do PRD aprovado ao plano de tarefas",
+  "title": "/create-plan: do PRD aprovado ao plano, com subagents e o que o plano contém",
   "locale": "pt-BR",
   "quality_profile": "showcase",
   "legend": {
@@ -25,6 +25,9 @@
     },
     "cloud": {
      "label": "A skill para"
+    },
+    "frontend": {
+     "label": "Detalhe: o que cobre"
     }
    }
   },
@@ -51,6 +54,10 @@
   {
    "id": "io",
    "label": "Entrada e saída"
+  },
+  {
+   "id": "conteudo",
+   "label": "O que o plano contém"
   }
  ],
  "mainPath": [
@@ -78,7 +85,7 @@
    "col": 0,
    "type": "backend",
    "label": "Resolver o PRD",
-   "sublabel": "requisitos, segurança, release"
+   "sublabel": "lê §7, 8, 11, 12, 17 e 19"
   },
   {
    "id": "entender",
@@ -86,7 +93,7 @@
    "col": 1,
    "type": "backend",
    "label": "Entender o código",
-   "sublabel": "caminho de uma request"
+   "sublabel": "imports, feature vizinha"
   },
   {
    "id": "desenhar",
@@ -102,7 +109,7 @@
    "col": 3,
    "type": "backend",
    "label": "Verificar no código",
-   "sublabel": "todo Must tem tarefa"
+   "sublabel": "função existe? Must coberto?"
   },
   {
    "id": "escrever",
@@ -183,7 +190,7 @@
    "col": 2,
    "type": "messagebus",
    "label": "Simplicidade",
-   "sublabel": "devolve um plano"
+   "sublabel": "o caminho mais simples"
   },
   {
    "id": "p-perf",
@@ -191,7 +198,7 @@
    "col": 3,
    "type": "messagebus",
    "label": "Performance",
-   "sublabel": "devolve um plano"
+   "sublabel": "o caminho mais rápido"
   },
   {
    "id": "p-manut",
@@ -199,7 +206,55 @@
    "col": 4,
    "type": "messagebus",
    "label": "Manutenção",
-   "sublabel": "devolve um plano"
+   "sublabel": "o mais fácil de manter"
+  },
+  {
+   "id": "c-abord",
+   "lane": "conteudo",
+   "col": 0,
+   "type": "frontend",
+   "label": "Abordagem",
+   "sublabel": "a escolhida e as que perderam"
+  },
+  {
+   "id": "c-dec",
+   "lane": "conteudo",
+   "col": 1,
+   "type": "frontend",
+   "label": "Decisões",
+   "sublabel": "perguntada ou assumida"
+  },
+  {
+   "id": "c-crit",
+   "lane": "conteudo",
+   "col": 2,
+   "type": "frontend",
+   "label": "Arquivos críticos",
+   "sublabel": "3 a 7, lidos antes da T1"
+  },
+  {
+   "id": "c-tar",
+   "lane": "conteudo",
+   "col": 3,
+   "type": "frontend",
+   "label": "Tarefas",
+   "sublabel": "arquivos, padrão, testes, check"
+  },
+  {
+   "id": "c-cob",
+   "lane": "conteudo",
+   "col": 4,
+   "type": "frontend",
+   "label": "Cobertura",
+   "sublabel": "todo FR, NFR e linha de segurança"
+  },
+  {
+   "id": "c-risc",
+   "lane": "conteudo",
+   "col": 5,
+   "type": "frontend",
+   "label": "Riscos e verificação",
+   "sublabel": "o teste ponta a ponta"
   }
  ],
  "edges": [
@@ -271,6 +326,14 @@
    "variant": "dashed",
    "role": "async",
    "label": "uma perspectiva para cada"
+  },
+  {
+   "id": "arquivo-c-cob",
+   "from": "arquivo",
+   "to": "c-cob",
+   "variant": "dashed",
+   "role": "async",
+   "label": "contém"
   }
  ],
  "groups": [
@@ -297,24 +360,34 @@
    "fromCol": 2,
    "toCol": 4,
    "variant": "dashed"
+  },
+  {
+   "id": "g-cont",
+   "label": "item do PRD sem tarefa é um furo no plano",
+   "lane": "conteudo",
+   "fromCol": 0,
+   "toCol": 5,
+   "variant": "dashed"
   }
  ],
  "cards": [
-  {
-   "dot": "cyan",
-   "title": "O que é uma tarefa",
-   "items": [
-    "Arquivos, padrão a espelhar com file:line, testes e comando de check",
-    "Pequena o bastante para validar sozinha e deixar a árvore verde"
-   ]
-  },
   {
    "dot": "violet",
    "title": "Subagents",
    "items": [
     "Explore: cada um investiga um foco e volta com file:line",
-    "Plan: um por perspectiva; a skill escolhe uma abordagem só",
+    "Plan: um por perspectiva. Feature: simplicidade, performance, manutenção",
+    "Bug fix: causa raiz, contorno, prevenção. Refactor: mudança mínima ou arquitetura limpa",
     "Mudança pequena e bem definida: nenhum subagent"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "O que é uma tarefa",
+   "items": [
+    "Covers, Files, Mirror com file:line, Layer, Do, Tests, Check, Depends on",
+    "Ordem: contratos e migrations, dados, lógica, interface, ligação",
+    "Pequena o bastante para validar sozinha e deixar a árvore verde"
    ]
   },
   {

@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "/implement-work: um ciclo por tarefa do plano",
+  "title": "/implement-work: um ciclo por tarefa do plano, e o que cada ciclo faz",
   "locale": "pt-BR",
   "quality_profile": "showcase",
   "legend": {
@@ -25,6 +25,9 @@
     },
     "cloud": {
      "label": "A skill para"
+    },
+    "frontend": {
+     "label": "Detalhe: o que cobre"
     }
    }
   },
@@ -41,8 +44,16 @@
    "label": "/implement-work"
   },
   {
+   "id": "ciclo",
+   "label": "Dentro de cada tarefa"
+  },
+  {
    "id": "io",
    "label": "Entrada e saída"
+  },
+  {
+   "id": "secao",
+   "label": "Seção Implementation · anexada ao plano"
   }
  ],
  "mainPath": [
@@ -145,6 +156,78 @@
    "type": "database",
    "label": "Plano atualizado",
    "sublabel": "+ seção Implementation"
+  },
+  {
+   "id": "t-ler",
+   "lane": "ciclo",
+   "col": 1,
+   "type": "frontend",
+   "label": "Ler de novo",
+   "sublabel": "arquivos e o padrão a espelhar"
+  },
+  {
+   "id": "t-mudar",
+   "lane": "ciclo",
+   "col": 2,
+   "type": "frontend",
+   "label": "Mudar e testar",
+   "sublabel": "função nova, erros e bordas"
+  },
+  {
+   "id": "t-val",
+   "lane": "ciclo",
+   "col": 3,
+   "type": "frontend",
+   "label": "Tudo verde",
+   "sublabel": "check, lint, tipos e testes"
+  },
+  {
+   "id": "t-commit",
+   "lane": "ciclo",
+   "col": 4,
+   "type": "frontend",
+   "label": "Commit e marcar",
+   "sublabel": "T3: título; hash no plano"
+  },
+  {
+   "id": "i-tab",
+   "lane": "secao",
+   "col": 1,
+   "type": "frontend",
+   "label": "Tabela por tarefa",
+   "sublabel": "commit, check, lint, testes"
+  },
+  {
+   "id": "i-desv",
+   "lane": "secao",
+   "col": 2,
+   "type": "frontend",
+   "label": "Desvios",
+   "sublabel": "o plano dizia X, foi feito Y"
+  },
+  {
+   "id": "i-dod",
+   "lane": "secao",
+   "col": 3,
+   "type": "frontend",
+   "label": "Definition of Done",
+   "sublabel": "item a item, com evidência"
+  },
+  {
+   "id": "i-ver",
+   "lane": "secao",
+   "col": 4,
+   "type": "frontend",
+   "label": "Verificação",
+   "sublabel": "o teste ponta a ponta e a saída"
+  },
+  {
+   "id": "i-herd",
+   "lane": "secao",
+   "col": 5,
+   "type": "frontend",
+   "label": "Falhas herdadas",
+   "sublabel": "vermelho antes de começar"
   }
  ],
  "edges": [
@@ -215,6 +298,22 @@
    "from": "plano2",
    "to": "review",
    "label": "entrega"
+  },
+  {
+   "id": "tarefa-t-mudar",
+   "from": "tarefa",
+   "to": "t-mudar",
+   "variant": "dashed",
+   "role": "async",
+   "label": "por dentro"
+  },
+  {
+   "id": "plano2-i-herd",
+   "from": "plano2",
+   "to": "i-herd",
+   "variant": "dashed",
+   "role": "async",
+   "label": "contém"
   }
  ],
  "groups": [
@@ -225,6 +324,22 @@
    "fromCol": 2,
    "toCol": 4,
    "variant": "emphasis"
+  },
+  {
+   "id": "g-ciclo",
+   "label": "vermelho volta para a mudança, nunca avança",
+   "lane": "ciclo",
+   "fromCol": 1,
+   "toCol": 4,
+   "variant": "dashed"
+  },
+  {
+   "id": "g-secao",
+   "label": "item não demonstrado é reportado como não cumprido",
+   "lane": "secao",
+   "fromCol": 1,
+   "toCol": 5,
+   "variant": "dashed"
   }
  ],
  "cards": [
@@ -242,6 +357,13 @@
    "items": [
     "O que não está no plano não entra no diff",
     "Desvio pequeno é anotado na tarefa; desvio grande para a execução"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "Subagents",
+   "items": [
+    "Esta skill não usa subagents: ela mesma executa cada tarefa, em ordem"
    ]
   }
  ]
