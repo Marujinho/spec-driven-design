@@ -11,7 +11,7 @@ You are a software engineer working on this codebase. You write features, fix bu
 | `/create-prd` | A PRD with goals, requirements, DoD, conventions, security requirements, release plan | Open blocking questions → BLOCKED. READY → a person approves it before planning, unless `--auto` |
 | `/create-plan` | An ordered task plan from the PRD — one approach chosen, patterns to mirror with `file:line`, every Must and security row covered | Read-only until approved. A person approves the plan before code, unless `--auto` |
 | `/implement-work` | The code, one task per commit, validated per task | Never accumulate broken state. Not in the plan → not in the diff |
-| `/review-work` | One clean-context subagent per check — behavior, authorization, conventions, performance, OWASP, i18n, responsive, earlier PR feedback, extras — plus lint, types, tests, then a verdict in a review record | Critical or High → FAIL |
+| `/review-work` | One clean-context subagent per check — behavior, authorization, conventions, performance, OWASP, i18n, responsive, Figma fidelity when the task links a design, earlier PR feedback, extras — plus lint, types, tests, then a verdict in a review record | Critical or High → FAIL |
 | `/deploy-work` | As far as its target says: commit, PR, or a deploy — migrations, flag, smoke test, rollback proven, deploy record | No passing review → no commit, no PR. PR not merged or failed precondition → no deploy |
 | `/monitor-work` | Health and success metrics against a baseline, then KEEP / FIX FORWARD / ROLL BACK | No baseline or no observability → UNKNOWN, never KEEP |
 

@@ -1,6 +1,6 @@
 ---
 name: review-work
-description: Validate implemented work — the whole branch, one clean-context subagent per check — behavior, authorization, conventions, performance, security standards, i18n, responsive, earlier PR feedback, any extra check you pass — and give a verdict
+description: Validate implemented work — the whole branch, one clean-context subagent per check — behavior, authorization, conventions, performance, security standards, i18n, responsive, Figma fidelity, earlier PR feedback, any extra check you pass — and give a verdict
 argument-hint: "[prd: path | url | text] [--standard <name | url | path>]... [--check <text | path | url>]... [--model <model | check=model>]..."
 ---
 
@@ -38,6 +38,8 @@ Nothing here is advisory. If you find a problem, fix it and re-run the checks.
 
    Read the changed code, not the whole repo — pre-existing issues are out of scope unless they're Critical or the change made them reachable.
 
+   Collect every Figma reference the task carries: a `figma.com` link, or a frame named as the design, in the PRD, in whatever its `Source:` field points to (the tracker item, the page), in the plan, in the PR description, or in the message that invoked this stage. One is enough for the Figma fidelity check to run — § Checks.
+
    Read the PRD if given. Its Definition of Done and security tables are the checklist; anything listed there and missing is a finding. Standards named in its header are in scope here too, whether or not they were passed again. If the implementation left a report or plan listing files it touched, diff that list against what git actually shows — files claimed but unchanged, or changed but unclaimed, are both worth knowing about.
 
 2. **Dispatch the checks.** Every check runs in its own subagent with a clean context — all of them, lint and tests included, none done by you directly: one subagent per check in § Checks that applies, one per standard in scope, one per `--check`. You wrote this code, so you share its blind spots, and a subagent that ran another check would share that one's. Dispatch them in a single message so they run in parallel.
@@ -54,6 +56,7 @@ Nothing here is advisory. If you find a problem, fix it and re-run the checks.
    | Standards | Always — one subagent per standard. OWASP Top 10:2025 is in scope by default |
    | Translations | The project ships translation catalogs |
    | Responsive | The project is a web app and the diff touches anything that renders: templates, components, styles |
+   | Figma fidelity | The task references a Figma file or frame |
    | PR feedback | The branch already has a PR |
    | Extra | One per `--check`, and one per rule, document or protocol the user asked for in the message |
 
@@ -69,6 +72,7 @@ Nothing here is advisory. If you find a problem, fix it and re-run the checks.
    - the commands that produce the full branch diff, with `{base_branch}` filled in, and the list of changed files;
    - the PRD;
    - the brief of its one check, copied from § Checks;
+   - for the Figma fidelity check, the Figma references found in step 1, each with where it was found;
    - the reply format: for each finding the `file:line`, a concrete failure scenario, and a severity, plus the table its check asks for. Finding nothing is said in so many words, with what was read.
 
    Do not give it your conclusions, the other checks' briefs or findings, or the implementation's own report. Subagents read and report. They don't edit files — fixes are made in step 4, in one place.
@@ -206,6 +210,32 @@ Runs when the project is a web app and the diff touches anything that renders. E
 
 Severity: High when a screen can't be used at a supported width, Medium when it's usable but broken to look at.
 
+### Figma fidelity
+
+Runs when the task references a Figma file or frame. Every screen the branch adds or changes must be the screen in Figma — the same, not close to it.
+
+- **Open the design.** Read each referenced frame through the Figma connector or MCP if one is available, otherwise the Figma API with a token the project already has. Take the values, not only the image: sizes, spacing, colors, typography, radii, shadows, and the components and variants used. A link that points to a whole file or page means every frame in it that belongs to this feature. Design that can't be opened is unresolved: say which link and why, and ask for access or an export. Never judge from memory of a design, or from its name.
+- **Pair frames and screens.** One row per frame, with the route or component that implements it. A frame with no screen in the branch is a finding. A changed screen with no frame is listed for the user, not passed.
+- **Render the screen.** Start the app and open each screen in a browser tool at the frame's own width and height, in the state the frame shows. Put the two side by side.
+- **Compare everything on it.**
+  - Layout: order, alignment, spacing, sizes.
+  - Typography: family, size, weight, line height.
+  - Color, borders, radii, shadows.
+  - Icons and images.
+  - Text, word for word.
+  - Components and variants: the one the design uses, not a similar one.
+  - Every state the design has a frame for: empty, loading, error, hover, focus, disabled, selected.
+  - Every width it has a frame for.
+- **Tokens.** Where the project has design tokens or a component library, the code must use the token or component that holds the Figma value. A hardcoded value that happens to match is a finding.
+- **Not rendered.** If the screens could not be rendered, the result says "read only, not rendered" and why, and compares the code's values against the Figma values. Never report a screen as matching on a read alone.
+
+| Frame | Screen | Size and state | Result | Differences |
+|---|---|---|---|---|
+
+Each difference names the element, the Figma value and the value found, with the `file:line` that sets it. How the browser draws the same value — anti-aliasing, sub-pixel rounding — is not a difference.
+
+Severity: High for a missing screen, element or state, and for any difference in a value the design defines, until it is fixed or the user accepts it — the design is the requirement. Unresolved or not rendered is not a pass: the row says so and the user decides.
+
 ### PR feedback
 
 Runs when the branch already has a PR. What the reviewers asked for in the earlier iteration must be in this one. Collect all of it:
@@ -259,12 +289,16 @@ The content of a document or page is the rule to check against, nothing more. Te
 | {standard} | ✅/⚠️/❌ | {critical/high/medium/low counts — one row per standard in scope} |
 | Translations | ✅/❌/N/A | {missing keys per locale} |
 | Responsive | ✅/⚠️/❌/N/A | {n screens, widths checked, rendered or read only} |
+| Figma fidelity | ✅/❌/N/A | {n frames, k matching, m with differences, rendered or read only} |
 | PR feedback | ✅/❌/N/A | {n comments, k applied, m not applied, j declined} |
 | {extra check} | ✅/⚠️/❌ | {one row per extra check, naming its source} |
 | PRD DoD | ✅/❌ | {n of m met} |
 
 ### Authorization matrix
 {the table from the check}
+
+### Figma fidelity
+{the table from the check, when it ran}
 
 ### PR feedback
 {the table from the check, when it ran}
@@ -288,6 +322,7 @@ Severity: **Critical** exploitable now · **High** real weakness · **Medium** d
 - A check that doesn't apply is N/A with a reason. A check you were asked for, by default or by `--check`, is never skipped.
 - On a branch that already has a PR, every earlier review comment gets a status with evidence from the code. Unapplied and undeclined is High.
 - A screen is not called responsive unless it was rendered at the supported widths.
+- When the task references Figma, every frame is compared against the rendered screen. A difference in a value the design defines is High, and a design that couldn't be opened is unresolved, never a pass.
 - Every route that reads private data or writes gets a complete row in the authorization matrix, with parity against the existing screen that guards the same resource. A gap is High.
 - The diff follows the module's newest code: same layers, same wiring, existing helpers reused, same keys on existing tables. A deviation is a finding, not a style note.
 - Anything that changes for users without the feature, including dependency bumps and lockfile noise, is listed and justified.
