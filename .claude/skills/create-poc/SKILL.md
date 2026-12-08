@@ -85,7 +85,8 @@ When the person says the POC is what they want. From here the POC is the *input*
    - `/create-prd` — requirements come from the decision log and the screen, not from how the POC happens to be written. `Source:` is the log's path. Everything the POC skipped — tests, i18n, error paths, security rows, accessibility — is a requirement here, not an afterthought.
    - `/create-plan` — lists every file the POC touched (`git diff {base_branch}...HEAD --stat`) and gives each a verdict: keep, rewrite, or remove. Unlisted POC code doesn't ship. "Not in the plan → not in the diff" applies to code that already exists.
    - `/implement-work` — works on the same branch, on top of the POC commits. A kept file still gets its tests.
-   - `/review-work` — reviews the whole branch against `base_branch`, POC commits included, and opens the PR.
+   - `/review-work` — reviews the whole branch against `base_branch`, POC commits included.
+   - `/deploy-work` — commits, opens the PR from the renamed branch, and deploys once a person has merged it.
 5. Every gate in CLAUDE.md § Execution boundaries holds. Graduating skips nothing.
 
 ## `--close <name>` — after the deploy
