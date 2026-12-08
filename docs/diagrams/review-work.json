@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "/review-work: um subagent de contexto limpo por check",
+  "title": "/review-work: 13 checks, um subagent de contexto limpo para cada",
   "locale": "pt-BR",
   "quality_profile": "showcase",
   "legend": {
@@ -32,8 +32,16 @@
  },
  "lanes": [
   {
-   "id": "subs",
-   "label": "Subagents de contexto limpo · Opus 5.5 ou --model"
+   "id": "sa",
+   "label": "Subagents · rodam sempre"
+  },
+  {
+   "id": "sb",
+   "label": "Subagents · segurança e regras"
+  },
+  {
+   "id": "sc",
+   "label": "Subagents · só quando se aplica"
   },
   {
    "id": "main",
@@ -55,28 +63,108 @@
  ],
  "nodes": [
   {
-   "id": "c1",
-   "lane": "subs",
+   "id": "estaticos",
+   "lane": "sa",
+   "col": 0,
+   "type": "messagebus",
+   "label": "Checks estáticos",
+   "sublabel": "lint, tipos e testes"
+  },
+  {
+   "id": "leitura",
+   "lane": "sa",
    "col": 1,
    "type": "messagebus",
-   "label": "Código",
-   "sublabel": "testes, leitura, lógica, performance"
+   "label": "Leitura independente",
+   "sublabel": "bugs e furos"
   },
   {
-   "id": "c2",
-   "lane": "subs",
+   "id": "comportamento",
+   "lane": "sa",
    "col": 2,
    "type": "messagebus",
-   "label": "Estrutura e regras",
-   "sublabel": "autorização, convenções, OWASP"
+   "label": "Comportamento",
+   "sublabel": "estado e concorrência"
   },
   {
-   "id": "c3",
-   "lane": "subs",
+   "id": "performance",
+   "lane": "sa",
    "col": 3,
    "type": "messagebus",
-   "label": "Se aplicável",
-   "sublabel": "i18n, responsivo, Figma, PR, extras"
+   "label": "Performance",
+   "sublabel": "N+1, loops, paginação"
+  },
+  {
+   "id": "convencoes",
+   "lane": "sa",
+   "col": 4,
+   "type": "messagebus",
+   "label": "Convenções e reuso",
+   "sublabel": "padrão do módulo"
+  },
+  {
+   "id": "impacto",
+   "lane": "sa",
+   "col": 5,
+   "type": "messagebus",
+   "label": "Raio de impacto",
+   "sublabel": "quem não usa a feature"
+  },
+  {
+   "id": "autorizacao",
+   "lane": "sb",
+   "col": 2,
+   "type": "messagebus",
+   "label": "Matriz de autorização",
+   "sublabel": "quem chama cada rota"
+  },
+  {
+   "id": "padroes",
+   "lane": "sb",
+   "col": 3,
+   "type": "messagebus",
+   "label": "Padrões",
+   "sublabel": "OWASP + cada --standard"
+  },
+  {
+   "id": "extras",
+   "lane": "sb",
+   "col": 4,
+   "type": "messagebus",
+   "label": "Extras",
+   "sublabel": "cada --check: regra ou doc"
+  },
+  {
+   "id": "traducoes",
+   "lane": "sc",
+   "col": 2,
+   "type": "messagebus",
+   "label": "Traduções",
+   "sublabel": "se há catálogos i18n"
+  },
+  {
+   "id": "responsivo",
+   "lane": "sc",
+   "col": 3,
+   "type": "messagebus",
+   "label": "Responsivo",
+   "sublabel": "se é web e mexe em tela"
+  },
+  {
+   "id": "figma",
+   "lane": "sc",
+   "col": 4,
+   "type": "messagebus",
+   "label": "Fidelidade ao Figma",
+   "sublabel": "se a task cita um Figma"
+  },
+  {
+   "id": "prfeedback",
+   "lane": "sc",
+   "col": 5,
+   "type": "messagebus",
+   "label": "Feedback da PR",
+   "sublabel": "se a branch já tem PR"
   },
   {
    "id": "mudou",
@@ -92,7 +180,7 @@
    "col": 1,
    "type": "backend",
    "label": "Disparar os checks",
-   "sublabel": "um subagent por check"
+   "sublabel": "todos em paralelo"
   },
   {
    "id": "verificar",
@@ -172,28 +260,6 @@
    "label": "limpo"
   },
   {
-   "id": "disparar-c1",
-   "from": "disparar",
-   "to": "c1",
-   "label": "brief",
-   "variant": "dashed",
-   "role": "async"
-  },
-  {
-   "id": "disparar-c2",
-   "from": "disparar",
-   "to": "c2",
-   "variant": "dashed",
-   "role": "async"
-  },
-  {
-   "id": "disparar-c3",
-   "from": "disparar",
-   "to": "c3",
-   "variant": "dashed",
-   "role": "async"
-  },
-  {
    "id": "corrigir-disparar",
    "from": "corrigir",
    "to": "disparar",
@@ -213,23 +279,46 @@
    "from": "arquivo",
    "to": "deploy",
    "label": "veredito"
+  },
+  {
+   "id": "disparar-leitura",
+   "from": "disparar",
+   "to": "leitura",
+   "variant": "dashed",
+   "role": "async",
+   "label": "um brief para cada"
+  },
+  {
+   "id": "disparar-autorizacao",
+   "from": "disparar",
+   "to": "autorizacao",
+   "variant": "dashed",
+   "role": "async"
+  },
+  {
+   "id": "disparar-traducoes",
+   "from": "disparar",
+   "to": "traducoes",
+   "variant": "dashed",
+   "role": "async"
   }
  ],
  "cards": [
   {
    "dot": "violet",
-   "title": "Isolamento",
+   "title": "Um subagent por área",
    "items": [
-    "Cada subagent recebe só o diff, o PRD e o brief do seu check",
-    "Subagents leem e reportam; quem corrige é o orquestrador"
+    "Cada caixa laranja é um subagent próprio, que cuida só daquele check",
+    "Recebe só o diff, o PRD e o brief do seu check; lê e reporta, não edita",
+    "Todos rodam em paralelo, em Opus 5.5 ou no modelo passado em --model"
    ]
   },
   {
    "dot": "cyan",
    "title": "Checks condicionais",
    "items": [
-    "Figma: se a task referencia um design, cada frame é comparado com a tela renderizada",
-    "PR anterior: se a branch já tem PR, cada comentário ganha um status com evidência"
+    "Figma: cada frame é comparado com a tela renderizada",
+    "PR anterior: cada comentário ganha um status com evidência"
    ]
   },
   {
@@ -239,6 +328,32 @@
     "Critical ou High aberto é FAIL",
     "Não commita nem abre PR: isso é do /deploy-work"
    ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "g-sa",
+   "label": "6 subagents",
+   "lane": "sa",
+   "fromCol": 0,
+   "toCol": 5,
+   "variant": "dashed"
+  },
+  {
+   "id": "g-sb",
+   "label": "um por padrão e por check extra",
+   "lane": "sb",
+   "fromCol": 2,
+   "toCol": 4,
+   "variant": "dashed"
+  },
+  {
+   "id": "g-sc",
+   "label": "N/A com motivo quando não roda",
+   "lane": "sc",
+   "fromCol": 2,
+   "toCol": 5,
+   "variant": "dashed"
   }
  ]
 }

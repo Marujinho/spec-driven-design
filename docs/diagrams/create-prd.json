@@ -37,6 +37,10 @@
    "variant": "exception"
   },
   {
+   "id": "subs",
+   "label": "Subagents de reconhecimento · em paralelo, se o codebase pede"
+  },
+  {
    "id": "main",
    "label": "/create-prd"
   },
@@ -68,7 +72,7 @@
   {
    "id": "blocked",
    "lane": "stop",
-   "col": 4,
+   "col": 5,
    "type": "cloud",
    "label": "BLOCKED",
    "sublabel": "lista as perguntas",
@@ -154,6 +158,38 @@
    "type": "database",
    "label": "{feature}-prd.md",
    "sublabel": "em docs/work/"
+  },
+  {
+   "id": "s-conv",
+   "lane": "subs",
+   "col": 1,
+   "type": "messagebus",
+   "label": "Convenções",
+   "sublabel": "padrões, com file:line"
+  },
+  {
+   "id": "s-dados",
+   "lane": "subs",
+   "col": 2,
+   "type": "messagebus",
+   "label": "Camada de dados",
+   "sublabel": "modelos e queries"
+  },
+  {
+   "id": "s-testes",
+   "lane": "subs",
+   "col": 3,
+   "type": "messagebus",
+   "label": "Testes",
+   "sublabel": "como a área é testada"
+  },
+  {
+   "id": "s-deps",
+   "lane": "subs",
+   "col": 4,
+   "type": "messagebus",
+   "label": "Dependências",
+   "sublabel": "serviços externos"
   }
  ],
  "edges": [
@@ -222,6 +258,14 @@
    "to": "plan",
    "label": "aprovado",
    "variant": "emphasis"
+  },
+  {
+   "id": "codebase-s-conv",
+   "from": "codebase",
+   "to": "s-conv",
+   "variant": "dashed",
+   "role": "async",
+   "label": "uma frente para cada"
   }
  ],
  "cards": [
@@ -234,12 +278,30 @@
    ]
   },
   {
+   "dot": "violet",
+   "title": "Subagents",
+   "items": [
+    "Opcionais: só quando o reconhecimento se divide em frentes independentes",
+    "Codebase pequeno ou conhecido: a skill lê direto, sem subagents"
+   ]
+  },
+  {
    "dot": "rose",
    "title": "Onde para",
    "items": [
     "Pergunta bloqueante sem resposta vira BLOCKED, mesmo com --auto",
     "Só escreve em docs/work/: o hook bloqueia o resto"
    ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "g-subs",
+   "label": "cada subagent cuida de uma frente",
+   "lane": "subs",
+   "fromCol": 1,
+   "toCol": 4,
+   "variant": "dashed"
   }
  ]
 }

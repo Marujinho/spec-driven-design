@@ -37,6 +37,14 @@
    "variant": "exception"
   },
   {
+   "id": "exp",
+   "label": "Subagents Explore · um foco cada"
+  },
+  {
+   "id": "pl",
+   "label": "Subagents Plan · uma perspectiva cada"
+  },
+  {
    "id": "main",
    "label": "/create-plan"
   },
@@ -136,6 +144,62 @@
    "type": "database",
    "label": "{feature}-plan.md",
    "sublabel": "em docs/work/"
+  },
+  {
+   "id": "e-impl",
+   "lane": "exp",
+   "col": 1,
+   "type": "messagebus",
+   "label": "Implementações",
+   "sublabel": "o que já existe"
+  },
+  {
+   "id": "e-dados",
+   "lane": "exp",
+   "col": 2,
+   "type": "messagebus",
+   "label": "Camada de dados",
+   "sublabel": "modelos e queries"
+  },
+  {
+   "id": "e-testes",
+   "lane": "exp",
+   "col": 3,
+   "type": "messagebus",
+   "label": "Padrões de teste",
+   "sublabel": "runner e fixtures"
+  },
+  {
+   "id": "e-deps",
+   "lane": "exp",
+   "col": 4,
+   "type": "messagebus",
+   "label": "Dependências",
+   "sublabel": "serviços externos"
+  },
+  {
+   "id": "p-simp",
+   "lane": "pl",
+   "col": 2,
+   "type": "messagebus",
+   "label": "Simplicidade",
+   "sublabel": "devolve um plano"
+  },
+  {
+   "id": "p-perf",
+   "lane": "pl",
+   "col": 3,
+   "type": "messagebus",
+   "label": "Performance",
+   "sublabel": "devolve um plano"
+  },
+  {
+   "id": "p-manut",
+   "lane": "pl",
+   "col": 4,
+   "type": "messagebus",
+   "label": "Manutenção",
+   "sublabel": "devolve um plano"
   }
  ],
  "edges": [
@@ -191,6 +255,22 @@
    "to": "impl",
    "label": "aprovado",
    "variant": "emphasis"
+  },
+  {
+   "id": "entender-e-impl",
+   "from": "entender",
+   "to": "e-impl",
+   "variant": "dashed",
+   "role": "async",
+   "label": "um foco para cada"
+  },
+  {
+   "id": "desenhar-p-simp",
+   "from": "desenhar",
+   "to": "p-simp",
+   "variant": "dashed",
+   "role": "async",
+   "label": "uma perspectiva para cada"
   }
  ],
  "groups": [
@@ -199,6 +279,22 @@
    "label": "Somente leitura até a aprovação",
    "lane": "main",
    "fromCol": 0,
+   "toCol": 4,
+   "variant": "dashed"
+  },
+  {
+   "id": "g-exp",
+   "label": "em paralelo, se o escopo é incerto",
+   "lane": "exp",
+   "fromCol": 1,
+   "toCol": 4,
+   "variant": "dashed"
+  },
+  {
+   "id": "g-pl",
+   "label": "se o trabalho é grande ou tem muitas bordas",
+   "lane": "pl",
+   "fromCol": 2,
    "toCol": 4,
    "variant": "dashed"
   }
@@ -210,6 +306,15 @@
    "items": [
     "Arquivos, padrão a espelhar com file:line, testes e comando de check",
     "Pequena o bastante para validar sozinha e deixar a árvore verde"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "Subagents",
+   "items": [
+    "Explore: cada um investiga um foco e volta com file:line",
+    "Plan: um por perspectiva; a skill escolhe uma abordagem só",
+    "Mudança pequena e bem definida: nenhum subagent"
    ]
   },
   {
