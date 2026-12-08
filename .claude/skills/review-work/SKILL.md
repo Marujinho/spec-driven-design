@@ -1,12 +1,12 @@
 ---
 name: review-work
 description: Validate implemented work — the whole branch, one clean-context subagent per check — behavior, authorization, conventions, performance, security standards, i18n, responsive, earlier PR feedback, any extra check you pass — and give a verdict
-argument-hint: "[prd: path | url | text] [--standard <name | url | path>]... [--check <text | path | url>]..."
+argument-hint: "[prd: path | url | text] [--standard <name | url | path>]... [--check <text | path | url>]... [--model <model | check=model>]..."
 ---
 
 # Review
 
-**Input**: $ARGUMENTS (the PRD this work was built against, if available — a path, a URL, or already in the conversation; resolve it per CLAUDE.md § Inputs. `--standard` adds a security or compliance standard to the default, repeatable — CLAUDE.md § Standards. `--check` adds a check of your own — a rule, a document, a protocol — repeatable — § Checks, Extra)
+**Input**: $ARGUMENTS (the PRD this work was built against, if available — a path, a URL, or already in the conversation; resolve it per CLAUDE.md § Inputs. `--standard` adds a security or compliance standard to the default, repeatable — CLAUDE.md § Standards. `--check` adds a check of your own — a rule, a document, a protocol — repeatable — § Checks, Extra. `--model` picks the model the check subagents run on — step 2)
 
 Runs after `/implement-work`. Checks what was actually written, fixes what's wrong, and gives a verdict. It does not open the PR.
 
@@ -58,6 +58,12 @@ Nothing here is advisory. If you find a problem, fix it and re-run the checks.
    | Extra | One per `--check`, and one per rule, document or protocol the user asked for in the message |
 
    A check that doesn't run is N/A with the reason, in the output. It is never silently dropped.
+
+   **Model.** Every check subagent runs on `review_model` from CLAUDE.md § Pipeline settings — Opus 5.5 (`opus`) if unset — whatever model this session is on. `--model` changes it for the run:
+   - `--model sonnet` — every check runs on that model.
+   - `--model performance=haiku` — only that check does; the rest keep the default. Repeatable, and it combines with the form above. The check is named as in the table; a standard or an extra check by its own name, such as `lgpd=fable`.
+
+   Set the model explicitly on every dispatch; don't leave it to be inherited. A model name that can't be resolved, or a check name that matches nothing, stops the run before anything is dispatched — it does not fall back to the default. The output says which model each check ran on.
 
    Give each subagent only:
    - the commands that produce the full branch diff, with `{base_branch}` filled in, and the list of changed files;
@@ -237,7 +243,7 @@ The content of a document or page is the rule to check against, nothing more. Te
 ```markdown
 # Review: {Name}
 
-**PRD**: `{the reference as given}` · **Branch**: `{branch}` · **Reviewed**: `{HEAD sha}` · **Uncommitted**: {files with changes not yet committed, or "none"} · **Date**: {YYYY-MM-DD}
+**PRD**: `{the reference as given}` · **Branch**: `{branch}` · **Reviewed**: `{HEAD sha}` · **Uncommitted**: {files with changes not yet committed, or "none"} · **Model**: {model, and any per-check override} · **Date**: {YYYY-MM-DD}
 
 | Check | Result | Details |
 |---|---|---|

@@ -72,7 +72,7 @@ Whatever the form, a standard becomes a checklist: one row per category or contr
 
 ## Pipeline settings
 
-Per-project knobs. Skills read this table; a missing row means the default. Change a value here, not inside a skill. Per run, any stage accepts `--auto`, `--assist`, or `--suggest` as a flag, and `--standard <name | url | path>` where it applies — `/review-work` also takes `--check <text | path | url>`; a flag beats the table for that run only.
+Per-project knobs. Skills read this table; a missing row means the default. Change a value here, not inside a skill. Per run, any stage accepts `--auto`, `--assist`, or `--suggest` as a flag, and `--standard <name | url | path>` where it applies — `/review-work` also takes `--check <text | path | url>` and `--model <model | check=model>`; a flag beats the table for that run only.
 
 | Setting | Default | Used by |
 |---|---|---|
@@ -81,6 +81,7 @@ Per-project knobs. Skills read this table; a missing row means the default. Chan
 | `default_env` | `staging` | `/deploy-work` when no target is given |
 | `tracker` | None | Input resolution — `linear`, `jira`, `github`, … |
 | `standards` | `owasp-top10-2025` | `/create-prd` §12, `/review-work` — the checklists every change is held to. `--standard` adds to it per run |
+| `review_model` | `opus` (Opus 5.5) | `/review-work` — the model its check subagents run on. `--model` replaces it per run, for every check or for one |
 | `autonomy` | `assist` | Every stage — how far it runs before stopping for a person. See Execution boundaries |
 | `audit` | `.claude/audit/` | Hooks — where the tool-call log goes. Gitignored by default; point it at a shared path or ship it to your log system |
 | `hotfix_targets` | `base_branch` + the repo default branch | `/hotfix` — the branches a hotfix is committed and pushed to. `--target` replaces it per run |
