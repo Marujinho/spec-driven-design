@@ -2,32 +2,32 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "/create-plan: do PRD aprovado ao plano, com subagents e o que o plano contém",
-  "locale": "pt-BR",
+  "title": "/create-plan: from the approved PRD to the plan, with subagents and what the plan holds",
+  "locale": "en",
   "quality_profile": "showcase",
   "legend": {
    "mode": "auto",
    "entries": {
     "backend": {
-     "label": "Passo da skill"
+     "label": "Skill step"
     },
     "database": {
-     "label": "Arquivo do pipeline"
+     "label": "Pipeline file"
     },
     "security": {
-     "label": "Aprovação de uma pessoa"
+     "label": "A person's approval"
     },
     "external": {
-     "label": "Entrada ou próximo stage"
+     "label": "Input or next stage"
     },
     "messagebus": {
      "label": "Subagents"
     },
     "cloud": {
-     "label": "A skill para"
+     "label": "The skill stops"
     },
     "frontend": {
-     "label": "Detalhe: o que cobre"
+     "label": "Detail: what it covers"
     }
    }
   },
@@ -36,16 +36,16 @@
  "lanes": [
   {
    "id": "stop",
-   "label": "Paradas",
+   "label": "Stops",
    "variant": "exception"
   },
   {
    "id": "exp",
-   "label": "Subagents Explore · um foco cada"
+   "label": "Explore subagents · one focus each"
   },
   {
    "id": "pl",
-   "label": "Subagents Plan · uma perspectiva cada"
+   "label": "Plan subagents · one perspective each"
   },
   {
    "id": "main",
@@ -53,11 +53,11 @@
   },
   {
    "id": "io",
-   "label": "Entrada e saída"
+   "label": "Input and output"
   },
   {
    "id": "conteudo",
-   "label": "O que o plano contém"
+   "label": "What the plan holds"
   }
  ],
  "mainPath": [
@@ -75,8 +75,8 @@
    "lane": "stop",
    "col": 0,
    "type": "cloud",
-   "label": "PRD não está pronto",
-   "sublabel": "BLOCKED ou sem aprovação",
+   "label": "PRD isn't ready",
+   "sublabel": "BLOCKED or not approved",
    "icon": "stop"
   },
   {
@@ -84,40 +84,40 @@
    "lane": "main",
    "col": 0,
    "type": "backend",
-   "label": "Resolver o PRD",
-   "sublabel": "lê §7, 8, 11, 12, 17 e 19"
+   "label": "Resolve the PRD",
+   "sublabel": "reads §7, 8, 11, 12, 17, 19"
   },
   {
    "id": "entender",
    "lane": "main",
    "col": 1,
    "type": "backend",
-   "label": "Entender o código",
-   "sublabel": "imports, feature vizinha"
+   "label": "Understand the code",
+   "sublabel": "imports, closest feature"
   },
   {
    "id": "desenhar",
    "lane": "main",
    "col": 2,
    "type": "backend",
-   "label": "Desenhar",
-   "sublabel": "pesa 2+ abordagens, escolhe 1"
+   "label": "Design",
+   "sublabel": "weighs 2+ approaches, picks 1"
   },
   {
    "id": "verificar",
    "lane": "main",
    "col": 3,
    "type": "backend",
-   "label": "Verificar no código",
-   "sublabel": "função existe? Must coberto?"
+   "label": "Verify against code",
+   "sublabel": "function exists? Musts covered?"
   },
   {
    "id": "escrever",
    "lane": "main",
    "col": 4,
    "type": "backend",
-   "label": "Escrever o plano",
-   "sublabel": "arquivos, padrão, testes, check"
+   "label": "Write the plan",
+   "sublabel": "files, pattern, tests, check"
   },
   {
    "id": "prd",
@@ -125,7 +125,7 @@
    "col": 0,
    "type": "database",
    "label": "{feature}-prd.md",
-   "sublabel": "aprovado"
+   "sublabel": "approved"
   },
   {
    "id": "impl",
@@ -133,15 +133,15 @@
    "col": 2,
    "type": "external",
    "label": "/implement-work",
-   "sublabel": "próximo stage"
+   "sublabel": "next stage"
   },
   {
    "id": "aprov",
    "lane": "io",
    "col": 3,
    "type": "security",
-   "label": "Pessoa aprova o plano",
-   "sublabel": "--auto pula a aprovação",
+   "label": "A person approves it",
+   "sublabel": "--auto skips the approval",
    "icon": "person"
   },
   {
@@ -150,47 +150,47 @@
    "col": 4,
    "type": "database",
    "label": "{feature}-plan.md",
-   "sublabel": "em docs/work/"
+   "sublabel": "in docs/work/"
   },
   {
    "id": "e-impl",
    "lane": "exp",
    "col": 1,
    "type": "messagebus",
-   "label": "Implementações",
-   "sublabel": "o que já existe"
+   "label": "Implementations",
+   "sublabel": "what already exists"
   },
   {
    "id": "e-dados",
    "lane": "exp",
    "col": 2,
    "type": "messagebus",
-   "label": "Camada de dados",
-   "sublabel": "modelos e queries"
+   "label": "Data layer",
+   "sublabel": "models and queries"
   },
   {
    "id": "e-testes",
    "lane": "exp",
    "col": 3,
    "type": "messagebus",
-   "label": "Padrões de teste",
-   "sublabel": "runner e fixtures"
+   "label": "Test patterns",
+   "sublabel": "runner and fixtures"
   },
   {
    "id": "e-deps",
    "lane": "exp",
    "col": 4,
    "type": "messagebus",
-   "label": "Dependências",
-   "sublabel": "serviços externos"
+   "label": "Dependencies",
+   "sublabel": "external services"
   },
   {
    "id": "p-simp",
    "lane": "pl",
    "col": 2,
    "type": "messagebus",
-   "label": "Simplicidade",
-   "sublabel": "o caminho mais simples"
+   "label": "Simplicity",
+   "sublabel": "the simplest path"
   },
   {
    "id": "p-perf",
@@ -198,63 +198,63 @@
    "col": 3,
    "type": "messagebus",
    "label": "Performance",
-   "sublabel": "o caminho mais rápido"
+   "sublabel": "the fastest path"
   },
   {
    "id": "p-manut",
    "lane": "pl",
    "col": 4,
    "type": "messagebus",
-   "label": "Manutenção",
-   "sublabel": "o mais fácil de manter"
+   "label": "Maintainability",
+   "sublabel": "the easiest to maintain"
   },
   {
    "id": "c-abord",
    "lane": "conteudo",
    "col": 0,
    "type": "frontend",
-   "label": "Abordagem",
-   "sublabel": "a escolhida e as que perderam"
+   "label": "Approach",
+   "sublabel": "the chosen one and the losers"
   },
   {
    "id": "c-dec",
    "lane": "conteudo",
    "col": 1,
    "type": "frontend",
-   "label": "Decisões",
-   "sublabel": "perguntada ou assumida"
+   "label": "Decisions",
+   "sublabel": "asked or assumed"
   },
   {
    "id": "c-crit",
    "lane": "conteudo",
    "col": 2,
    "type": "frontend",
-   "label": "Arquivos críticos",
-   "sublabel": "3 a 7, lidos antes da T1"
+   "label": "Critical files",
+   "sublabel": "3 to 7, read before T1"
   },
   {
    "id": "c-tar",
    "lane": "conteudo",
    "col": 3,
    "type": "frontend",
-   "label": "Tarefas",
-   "sublabel": "arquivos, padrão, testes, check"
+   "label": "Tasks",
+   "sublabel": "files, pattern, tests, check"
   },
   {
    "id": "c-cob",
    "lane": "conteudo",
    "col": 4,
    "type": "frontend",
-   "label": "Cobertura",
-   "sublabel": "todo FR, NFR e linha de segurança"
+   "label": "Coverage",
+   "sublabel": "every FR, NFR and security row"
   },
   {
    "id": "c-risc",
    "lane": "conteudo",
    "col": 5,
    "type": "frontend",
-   "label": "Riscos e verificação",
-   "sublabel": "o teste ponta a ponta"
+   "label": "Risks and verification",
+   "sublabel": "the end-to-end check"
   }
  ],
  "edges": [
@@ -287,7 +287,7 @@
    "id": "resolver-nao_pronto",
    "from": "resolver",
    "to": "nao_pronto",
-   "label": "não pronto",
+   "label": "not ready",
    "variant": "security",
    "role": "error"
   },
@@ -295,20 +295,20 @@
    "id": "escrever-arquivo",
    "from": "escrever",
    "to": "arquivo",
-   "label": "grava",
+   "label": "writes",
    "variant": "emphasis"
   },
   {
    "id": "arquivo-aprov",
    "from": "arquivo",
    "to": "aprov",
-   "label": "apresenta"
+   "label": "presents"
   },
   {
    "id": "aprov-impl",
    "from": "aprov",
    "to": "impl",
-   "label": "aprovado",
+   "label": "approved",
    "variant": "emphasis"
   },
   {
@@ -317,7 +317,7 @@
    "to": "e-impl",
    "variant": "dashed",
    "role": "async",
-   "label": "um foco para cada"
+   "label": "one focus each"
   },
   {
    "id": "desenhar-p-simp",
@@ -325,7 +325,7 @@
    "to": "p-simp",
    "variant": "dashed",
    "role": "async",
-   "label": "uma perspectiva para cada"
+   "label": "one perspective each"
   },
   {
    "id": "arquivo-c-cob",
@@ -333,13 +333,13 @@
    "to": "c-cob",
    "variant": "dashed",
    "role": "async",
-   "label": "contém"
+   "label": "contains"
   }
  ],
  "groups": [
   {
    "id": "ro",
-   "label": "Somente leitura até a aprovação",
+   "label": "Read-only until approved",
    "lane": "main",
    "fromCol": 0,
    "toCol": 4,
@@ -347,7 +347,7 @@
   },
   {
    "id": "g-exp",
-   "label": "em paralelo, se o escopo é incerto",
+   "label": "in parallel, when the scope is uncertain",
    "lane": "exp",
    "fromCol": 1,
    "toCol": 4,
@@ -355,7 +355,7 @@
   },
   {
    "id": "g-pl",
-   "label": "se o trabalho é grande ou tem muitas bordas",
+   "label": "when the work is large or has many edge cases",
    "lane": "pl",
    "fromCol": 2,
    "toCol": 4,
@@ -363,7 +363,7 @@
   },
   {
    "id": "g-cont",
-   "label": "item do PRD sem tarefa é um furo no plano",
+   "label": "a PRD item with no task is a gap in the plan",
    "lane": "conteudo",
    "fromCol": 0,
    "toCol": 5,
@@ -375,27 +375,27 @@
    "dot": "violet",
    "title": "Subagents",
    "items": [
-    "Explore: cada um investiga um foco e volta com file:line",
-    "Plan: um por perspectiva. Feature: simplicidade, performance, manutenção",
-    "Bug fix: causa raiz, contorno, prevenção. Refactor: mudança mínima ou arquitetura limpa",
-    "Mudança pequena e bem definida: nenhum subagent"
+    "Explore: each one investigates one focus and returns with file:line",
+    "Plan: one per perspective. Feature: simplicity, performance, maintainability",
+    "Bug fix: root cause, workaround, prevention. Refactor: minimal change or clean architecture",
+    "Small, well-defined change: no subagents"
    ]
   },
   {
    "dot": "cyan",
-   "title": "O que é uma tarefa",
+   "title": "What a task is",
    "items": [
-    "Covers, Files, Mirror com file:line, Layer, Do, Tests, Check, Depends on",
-    "Ordem: contratos e migrations, dados, lógica, interface, ligação",
-    "Pequena o bastante para validar sozinha e deixar a árvore verde"
+    "Covers, Files, Mirror with file:line, Layer, Do, Tests, Check, Depends on",
+    "Order: contracts and migrations, data, logic, interface, wiring",
+    "Small enough to validate on its own and leave the tree green"
    ]
   },
   {
    "dot": "amber",
-   "title": "Regras",
+   "title": "Rules",
    "items": [
-    "Uma abordagem escolhida; as alternativas ficam na tabela de decisões",
-    "Plano rejeitado é revisado, nunca reapresentado igual"
+    "One approach chosen; the alternatives live in the Decisions table",
+    "A rejected plan is revised, never presented again unchanged"
    ]
   }
  ]

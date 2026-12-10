@@ -2,29 +2,29 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "/review-work: 13 checks, um subagent de contexto limpo para cada",
-  "locale": "pt-BR",
+  "title": "/review-work: 13 checks, one clean-context subagent for each",
+  "locale": "en",
   "quality_profile": "showcase",
   "legend": {
    "mode": "auto",
    "entries": {
     "backend": {
-     "label": "Passo da skill"
+     "label": "Skill step"
     },
     "database": {
-     "label": "Arquivo do pipeline"
+     "label": "Pipeline file"
     },
     "security": {
-     "label": "Aprovação de uma pessoa"
+     "label": "A person's approval"
     },
     "external": {
-     "label": "Entrada ou próximo stage"
+     "label": "Input or next stage"
     },
     "messagebus": {
      "label": "Subagents"
     },
     "cloud": {
-     "label": "A skill para"
+     "label": "The skill stops"
     }
    }
   },
@@ -33,15 +33,15 @@
  "lanes": [
   {
    "id": "sa",
-   "label": "Subagents · rodam sempre"
+   "label": "Subagents · always run"
   },
   {
    "id": "sb",
-   "label": "Subagents · segurança e regras"
+   "label": "Subagents · security and rules"
   },
   {
    "id": "sc",
-   "label": "Subagents · só quando se aplica"
+   "label": "Subagents · only when they apply"
   },
   {
    "id": "main",
@@ -49,7 +49,7 @@
   },
   {
    "id": "io",
-   "label": "Entrada e saída"
+   "label": "Input and output"
   }
  ],
  "mainPath": [
@@ -67,24 +67,24 @@
    "lane": "sa",
    "col": 0,
    "type": "messagebus",
-   "label": "Checks estáticos",
-   "sublabel": "lint, tipos e testes"
+   "label": "Static checks",
+   "sublabel": "lint, types and tests"
   },
   {
    "id": "leitura",
    "lane": "sa",
    "col": 1,
    "type": "messagebus",
-   "label": "Leitura independente",
-   "sublabel": "bugs e furos"
+   "label": "Independent read",
+   "sublabel": "bugs and holes"
   },
   {
    "id": "comportamento",
    "lane": "sa",
    "col": 2,
    "type": "messagebus",
-   "label": "Comportamento",
-   "sublabel": "estado e concorrência"
+   "label": "Behavior",
+   "sublabel": "state and concurrency"
   },
   {
    "id": "performance",
@@ -92,39 +92,39 @@
    "col": 3,
    "type": "messagebus",
    "label": "Performance",
-   "sublabel": "N+1, loops, paginação"
+   "sublabel": "N+1, loops, pagination"
   },
   {
    "id": "convencoes",
    "lane": "sa",
    "col": 4,
    "type": "messagebus",
-   "label": "Convenções e reuso",
-   "sublabel": "padrão do módulo"
+   "label": "Conventions and reuse",
+   "sublabel": "the module's pattern"
   },
   {
    "id": "impacto",
    "lane": "sa",
    "col": 5,
    "type": "messagebus",
-   "label": "Raio de impacto",
-   "sublabel": "quem não usa a feature"
+   "label": "Blast radius",
+   "sublabel": "users outside the feature"
   },
   {
    "id": "autorizacao",
    "lane": "sb",
    "col": 2,
    "type": "messagebus",
-   "label": "Matriz de autorização",
-   "sublabel": "quem chama cada rota"
+   "label": "Authorization matrix",
+   "sublabel": "who may call each route"
   },
   {
    "id": "padroes",
    "lane": "sb",
    "col": 3,
    "type": "messagebus",
-   "label": "Padrões",
-   "sublabel": "OWASP + cada --standard"
+   "label": "Standards",
+   "sublabel": "OWASP + each --standard"
   },
   {
    "id": "extras",
@@ -132,78 +132,78 @@
    "col": 4,
    "type": "messagebus",
    "label": "Extras",
-   "sublabel": "cada --check: regra ou doc"
+   "sublabel": "each --check: rule or doc"
   },
   {
    "id": "traducoes",
    "lane": "sc",
    "col": 2,
    "type": "messagebus",
-   "label": "Traduções",
-   "sublabel": "se há catálogos i18n"
+   "label": "Translations",
+   "sublabel": "if there are i18n catalogs"
   },
   {
    "id": "responsivo",
    "lane": "sc",
    "col": 3,
    "type": "messagebus",
-   "label": "Responsivo",
-   "sublabel": "se é web e mexe em tela"
+   "label": "Responsive",
+   "sublabel": "if web and a screen changed"
   },
   {
    "id": "figma",
    "lane": "sc",
    "col": 4,
    "type": "messagebus",
-   "label": "Fidelidade ao Figma",
-   "sublabel": "se a task cita um Figma"
+   "label": "Figma fidelity",
+   "sublabel": "if the task links a Figma"
   },
   {
    "id": "prfeedback",
    "lane": "sc",
    "col": 5,
    "type": "messagebus",
-   "label": "Feedback da PR",
-   "sublabel": "se a branch já tem PR"
+   "label": "PR feedback",
+   "sublabel": "if the branch has a PR"
   },
   {
    "id": "mudou",
    "lane": "main",
    "col": 0,
    "type": "backend",
-   "label": "Achar o que mudou",
-   "sublabel": "branch inteira; PR? Figma?"
+   "label": "Find what changed",
+   "sublabel": "whole branch; PR? Figma?"
   },
   {
    "id": "disparar",
    "lane": "main",
    "col": 1,
    "type": "backend",
-   "label": "Disparar os checks",
-   "sublabel": "todos em paralelo"
+   "label": "Dispatch the checks",
+   "sublabel": "all in parallel"
   },
   {
    "id": "verificar",
    "lane": "main",
    "col": 3,
    "type": "backend",
-   "label": "Verificar os achados",
-   "sublabel": "cada um conferido no código"
+   "label": "Verify the findings",
+   "sublabel": "each checked against the code"
   },
   {
    "id": "corrigir",
    "lane": "main",
    "col": 4,
    "type": "backend",
-   "label": "Corrigir",
-   "sublabel": "Critical e High"
+   "label": "Fix",
+   "sublabel": "Critical and High"
   },
   {
    "id": "gravar",
    "lane": "main",
    "col": 5,
    "type": "backend",
-   "label": "Gravar e reportar",
+   "label": "Record and report",
    "sublabel": "PASS · WITH NOTES · FAIL"
   },
   {
@@ -211,8 +211,8 @@
    "lane": "io",
    "col": 0,
    "type": "external",
-   "label": "Branch implementada",
-   "sublabel": "PRD opcional"
+   "label": "Implemented branch",
+   "sublabel": "PRD optional"
   },
   {
    "id": "deploy",
@@ -220,7 +220,7 @@
    "col": 4,
    "type": "external",
    "label": "/deploy-work",
-   "sublabel": "commit, PR e deploy"
+   "sublabel": "commit, PR and deploy"
   },
   {
    "id": "arquivo",
@@ -228,7 +228,7 @@
    "col": 5,
    "type": "database",
    "label": "{feature}-review.md",
-   "sublabel": "em docs/work/"
+   "sublabel": "in docs/work/"
   }
  ],
  "edges": [
@@ -246,7 +246,7 @@
    "id": "disparar-verificar",
    "from": "disparar",
    "to": "verificar",
-   "label": "achados"
+   "label": "findings"
   },
   {
    "id": "verificar-corrigir",
@@ -257,28 +257,31 @@
    "id": "corrigir-gravar",
    "from": "corrigir",
    "to": "gravar",
-   "label": "limpo"
+   "label": "clean"
   },
   {
    "id": "corrigir-disparar",
    "from": "corrigir",
    "to": "disparar",
-   "label": "re-dispara o check",
+   "label": "re-dispatches the check",
    "variant": "dashed",
-   "role": "return"
+   "role": "return",
+   "route": "bottom-channel",
+   "fromSide": "bottom",
+   "toSide": "bottom"
   },
   {
    "id": "gravar-arquivo",
    "from": "gravar",
    "to": "arquivo",
-   "label": "grava",
+   "label": "writes",
    "variant": "emphasis"
   },
   {
    "id": "arquivo-deploy",
    "from": "arquivo",
    "to": "deploy",
-   "label": "veredito"
+   "label": "verdict"
   },
   {
    "id": "disparar-leitura",
@@ -286,7 +289,7 @@
    "to": "leitura",
    "variant": "dashed",
    "role": "async",
-   "label": "um brief para cada"
+   "label": "one brief each"
   },
   {
    "id": "disparar-autorizacao",
@@ -306,27 +309,27 @@
  "cards": [
   {
    "dot": "violet",
-   "title": "Um subagent por área",
+   "title": "One subagent per area",
    "items": [
-    "Cada caixa laranja é um subagent próprio, que cuida só daquele check",
-    "Recebe só o diff, o PRD e o brief do seu check; lê e reporta, não edita",
-    "Todos rodam em paralelo, em Opus 5.5 ou no modelo passado em --model"
+    "Each orange box is its own subagent, which handles only that check",
+    "It gets only the diff, the PRD and its check's brief; it reads and reports, never edits",
+    "All run in parallel, on Opus 5.5 or the model given in --model"
    ]
   },
   {
    "dot": "cyan",
-   "title": "Checks condicionais",
+   "title": "Conditional checks",
    "items": [
-    "Figma: cada frame é comparado com a tela renderizada",
-    "PR anterior: cada comentário ganha um status com evidência"
+    "Figma: every frame is compared with the rendered screen",
+    "Earlier PR: every comment gets a status with evidence"
    ]
   },
   {
    "dot": "rose",
-   "title": "Veredito",
+   "title": "Verdict",
    "items": [
-    "Critical ou High aberto é FAIL",
-    "Não commita nem abre PR: isso é do /deploy-work"
+    "An open Critical or High means FAIL",
+    "It never commits or opens a PR: that is /deploy-work's"
    ]
   }
  ],
@@ -341,7 +344,7 @@
   },
   {
    "id": "g-sb",
-   "label": "um por padrão e por check extra",
+   "label": "one per standard and per extra check",
    "lane": "sb",
    "fromCol": 2,
    "toCol": 4,
@@ -349,7 +352,7 @@
   },
   {
    "id": "g-sc",
-   "label": "N/A com motivo quando não roda",
+   "label": "N/A with a reason when it doesn't run",
    "lane": "sc",
    "fromCol": 2,
    "toCol": 5,

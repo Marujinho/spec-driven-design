@@ -2,32 +2,32 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "/create-prd: da tarefa ao PRD aprovado, com o que cada passo vai atrás",
-  "locale": "pt-BR",
+  "title": "/create-prd: from the task to an approved PRD, and what each step goes after",
+  "locale": "en",
   "quality_profile": "showcase",
   "legend": {
    "mode": "auto",
    "entries": {
     "backend": {
-     "label": "Passo da skill"
+     "label": "Skill step"
     },
     "database": {
-     "label": "Arquivo do pipeline"
+     "label": "Pipeline file"
     },
     "security": {
-     "label": "Aprovação de uma pessoa"
+     "label": "A person's approval"
     },
     "external": {
-     "label": "Entrada ou próximo stage"
+     "label": "Input or next stage"
     },
     "messagebus": {
      "label": "Subagents"
     },
     "cloud": {
-     "label": "A skill para"
+     "label": "The skill stops"
     },
     "frontend": {
-     "label": "Detalhe: o que cobre"
+     "label": "Detail: what it covers"
     }
    }
   },
@@ -36,12 +36,12 @@
  "lanes": [
   {
    "id": "stop",
-   "label": "Paradas",
+   "label": "Stops",
    "variant": "exception"
   },
   {
    "id": "subs",
-   "label": "Subagents de reconhecimento · em paralelo, se o codebase pede"
+   "label": "Recon subagents · in parallel, when the codebase calls for it"
   },
   {
    "id": "main",
@@ -49,15 +49,15 @@
   },
   {
    "id": "seg",
-   "label": "Passada de segurança · linha a linha, sem pular"
+   "label": "Security pass · row by row, none skipped"
   },
   {
    "id": "io",
-   "label": "Entrada e saída"
+   "label": "Input and output"
   },
   {
    "id": "secoes",
-   "label": "O que vai no PRD · 19 seções"
+   "label": "What goes in the PRD · 19 sections"
   }
  ],
  "mainPath": [
@@ -76,8 +76,8 @@
    "lane": "stop",
    "col": 0,
    "type": "cloud",
-   "label": "Fonte não abriu",
-   "sublabel": "para, não adivinha",
+   "label": "Source won't open",
+   "sublabel": "stops, never guesses",
    "icon": "stop"
   },
   {
@@ -86,7 +86,7 @@
    "col": 5,
    "type": "cloud",
    "label": "BLOCKED",
-   "sublabel": "lista as perguntas",
+   "sublabel": "lists the questions",
    "icon": "stop"
   },
   {
@@ -94,56 +94,56 @@
    "lane": "main",
    "col": 0,
    "type": "backend",
-   "label": "Ler a tarefa",
-   "sublabel": "problema e usuário"
+   "label": "Read the task",
+   "sublabel": "problem and user"
   },
   {
    "id": "codebase",
    "lane": "main",
    "col": 1,
    "type": "backend",
-   "label": "Ler o codebase",
-   "sublabel": "convenções, file:line"
+   "label": "Read the codebase",
+   "sublabel": "conventions, file:line"
   },
   {
    "id": "produto",
    "lane": "main",
    "col": 2,
    "type": "backend",
-   "label": "Definir o produto",
-   "sublabel": "metas, histórias, FR e NFR"
+   "label": "Define the product",
+   "sublabel": "goals, stories, FRs, NFRs"
   },
   {
    "id": "seguranca",
    "lane": "main",
    "col": 3,
    "type": "backend",
-   "label": "Segurança",
-   "sublabel": "cada padrão, linha a linha"
+   "label": "Security",
+   "sublabel": "each standard, row by row"
   },
   {
    "id": "perguntar",
    "lane": "main",
    "col": 4,
    "type": "backend",
-   "label": "Perguntar uma vez",
-   "sublabel": "evita retrabalho"
+   "label": "Ask, once",
+   "sublabel": "avoids rework"
   },
   {
    "id": "escrever",
    "lane": "main",
    "col": 5,
    "type": "backend",
-   "label": "Escrever o PRD",
-   "sublabel": "o quê, não o como"
+   "label": "Write the PRD",
+   "sublabel": "what, not how"
   },
   {
    "id": "tarefa",
    "lane": "io",
    "col": 0,
    "type": "external",
-   "label": "Tarefa",
-   "sublabel": "arquivo, URL ou texto"
+   "label": "Task",
+   "sublabel": "file, URL or text"
   },
   {
    "id": "plan",
@@ -151,15 +151,15 @@
    "col": 3,
    "type": "external",
    "label": "/create-plan",
-   "sublabel": "próximo stage"
+   "sublabel": "next stage"
   },
   {
    "id": "aprov",
    "lane": "io",
    "col": 4,
    "type": "security",
-   "label": "Pessoa aprova",
-   "sublabel": "--auto pula",
+   "label": "A person approves",
+   "sublabel": "--auto skips",
    "icon": "person"
   },
   {
@@ -168,39 +168,39 @@
    "col": 5,
    "type": "database",
    "label": "{feature}-prd.md",
-   "sublabel": "em docs/work/"
+   "sublabel": "in docs/work/"
   },
   {
    "id": "s-conv",
    "lane": "subs",
    "col": 1,
    "type": "messagebus",
-   "label": "Convenções",
-   "sublabel": "padrões, com file:line"
+   "label": "Conventions",
+   "sublabel": "patterns, with file:line"
   },
   {
    "id": "s-dados",
    "lane": "subs",
    "col": 2,
    "type": "messagebus",
-   "label": "Camada de dados",
-   "sublabel": "modelos e queries"
+   "label": "Data layer",
+   "sublabel": "models and queries"
   },
   {
    "id": "s-testes",
    "lane": "subs",
    "col": 3,
    "type": "messagebus",
-   "label": "Testes",
-   "sublabel": "como a área é testada"
+   "label": "Tests",
+   "sublabel": "how the area is tested"
   },
   {
    "id": "s-deps",
    "lane": "subs",
    "col": 4,
    "type": "messagebus",
-   "label": "Dependências",
-   "sublabel": "serviços externos"
+   "label": "Dependencies",
+   "sublabel": "external services"
   },
   {
    "id": "g-owasp",
@@ -208,14 +208,14 @@
    "col": 1,
    "type": "frontend",
    "label": "OWASP Top 10:2025",
-   "sublabel": "10 categorias: aplica? como testa?"
+   "sublabel": "10 categories: applies? tested how?"
   },
   {
    "id": "g-std",
    "lane": "seg",
    "col": 2,
    "type": "frontend",
-   "label": "Padrões extras",
+   "label": "Extra standards",
    "sublabel": "--standard: LGPD, HIPAA, ISO"
   },
   {
@@ -223,63 +223,63 @@
    "lane": "seg",
    "col": 3,
    "type": "frontend",
-   "label": "Matriz de autorização",
-   "sublabel": "uma linha por rota que lê ou grava"
+   "label": "Authorization matrix",
+   "sublabel": "one row per route that reads or writes"
   },
   {
    "id": "g-risco",
    "lane": "seg",
    "col": 4,
    "type": "frontend",
-   "label": "Controles em risco",
-   "sublabel": "o que a mudança enfraquece; PII"
+   "label": "Controls at risk",
+   "sublabel": "what the change weakens; PII"
   },
   {
    "id": "p-prob",
    "lane": "secoes",
    "col": 0,
    "type": "frontend",
-   "label": "Problema e metas",
-   "sublabel": "§1–4: métrica, alvo, personas"
+   "label": "Problem and goals",
+   "sublabel": "§1–4: metric, target, personas"
   },
   {
    "id": "p-req",
    "lane": "secoes",
    "col": 1,
    "type": "frontend",
-   "label": "Requisitos",
-   "sublabel": "§5–10: FR, NFR, aceite, DoD"
+   "label": "Requirements",
+   "sublabel": "§5–10: FR, NFR, acceptance, DoD"
   },
   {
    "id": "p-tec",
    "lane": "secoes",
    "col": 2,
    "type": "frontend",
-   "label": "Contexto técnico",
-   "sublabel": "§11: convenções, blast radius"
+   "label": "Technical context",
+   "sublabel": "§11: conventions, blast radius"
   },
   {
    "id": "p-seg",
    "lane": "secoes",
    "col": 3,
    "type": "frontend",
-   "label": "Segurança",
-   "sublabel": "§12: tabelas e matriz"
+   "label": "Security",
+   "sublabel": "§12: tables and matrix"
   },
   {
    "id": "p-risc",
    "lane": "secoes",
    "col": 4,
    "type": "frontend",
-   "label": "Riscos e premissas",
-   "sublabel": "§13–16: perguntas abertas"
+   "label": "Risks and assumptions",
+   "sublabel": "§13–16: open questions"
   },
   {
    "id": "p-rel",
    "lane": "secoes",
    "col": 5,
    "type": "frontend",
-   "label": "Testes e release",
+   "label": "Tests and release",
    "sublabel": "§17–19: flag, rollback"
   }
  ],
@@ -318,7 +318,7 @@
    "id": "ler-nao_abriu",
    "from": "ler",
    "to": "nao_abriu",
-   "label": "não abriu",
+   "label": "can't open",
    "variant": "security",
    "role": "error"
   },
@@ -326,7 +326,7 @@
    "id": "perguntar-blocked",
    "from": "perguntar",
    "to": "blocked",
-   "label": "sem resposta",
+   "label": "unanswered",
    "variant": "security",
    "role": "error"
   },
@@ -334,7 +334,7 @@
    "id": "escrever-arquivo",
    "from": "escrever",
    "to": "arquivo",
-   "label": "grava",
+   "label": "writes",
    "variant": "emphasis"
   },
   {
@@ -347,7 +347,7 @@
    "id": "aprov-plan",
    "from": "aprov",
    "to": "plan",
-   "label": "aprovado",
+   "label": "approved",
    "variant": "emphasis"
   },
   {
@@ -356,7 +356,7 @@
    "to": "s-conv",
    "variant": "dashed",
    "role": "async",
-   "label": "uma frente para cada"
+   "label": "one thread each"
   },
   {
    "id": "seguranca-g-authz",
@@ -364,7 +364,7 @@
    "to": "g-authz",
    "variant": "dashed",
    "role": "async",
-   "label": "percorre cada linha"
+   "label": "walks every row"
   },
   {
    "id": "arquivo-p-rel",
@@ -372,40 +372,40 @@
    "to": "p-rel",
    "variant": "dashed",
    "role": "async",
-   "label": "contém"
+   "label": "contains"
   }
  ],
  "cards": [
   {
    "dot": "cyan",
-   "title": "O que cada passo vai atrás",
+   "title": "What each step goes after",
    "items": [
-    "Tarefa: o problema, o usuário e o resultado que se quer, não só a feature pedida",
-    "Codebase: stack, convenções e regras de arquitetura, cada uma com file:line",
-    "Lacunas: cada item é conhecido, inferido ou faltando; não pergunta o que o código responde"
+    "Task: the problem, the user and the outcome wanted, not just the feature named",
+    "Codebase: stack, conventions and architecture rules, each with file:line",
+    "Gaps: each item is known, inferred or missing; never asks what the code already answers"
    ]
   },
   {
    "dot": "violet",
    "title": "Subagents",
    "items": [
-    "Opcionais: só quando o reconhecimento se divide em frentes independentes",
-    "Codebase pequeno ou conhecido: a skill lê direto, sem subagents"
+    "Optional: only when the recon splits into independent threads",
+    "Small or familiar codebase: the skill reads it directly, no subagents"
    ]
   },
   {
    "dot": "rose",
-   "title": "Onde para",
+   "title": "Where it stops",
    "items": [
-    "Pergunta bloqueante sem resposta vira BLOCKED, mesmo com --auto",
-    "Só escreve em docs/work/: o hook bloqueia o resto"
+    "A blocking question left unanswered means BLOCKED, even with --auto",
+    "Writes only in docs/work/: the hook blocks everything else"
    ]
   }
  ],
  "groups": [
   {
    "id": "g-subs",
-   "label": "cada subagent cuida de uma frente",
+   "label": "each subagent owns one thread",
    "lane": "subs",
    "fromCol": 1,
    "toCol": 4,
@@ -413,7 +413,7 @@
   },
   {
    "id": "g-seg",
-   "label": "cada linha vira requisito + teste",
+   "label": "each row becomes a requirement + a test",
    "lane": "seg",
    "fromCol": 1,
    "toCol": 4,
@@ -421,7 +421,7 @@
   },
   {
    "id": "g-sec",
-   "label": "o quê e por quê, nunca o como",
+   "label": "what and why, never how",
    "lane": "secoes",
    "fromCol": 0,
    "toCol": 5,

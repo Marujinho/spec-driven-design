@@ -2,32 +2,32 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "/implement-work: um ciclo por tarefa do plano, e o que cada ciclo faz",
-  "locale": "pt-BR",
+  "title": "/implement-work: one cycle per task in the plan, and what each cycle does",
+  "locale": "en",
   "quality_profile": "showcase",
   "legend": {
    "mode": "auto",
    "entries": {
     "backend": {
-     "label": "Passo da skill"
+     "label": "Skill step"
     },
     "database": {
-     "label": "Arquivo do pipeline"
+     "label": "Pipeline file"
     },
     "security": {
-     "label": "Aprovação de uma pessoa"
+     "label": "A person's approval"
     },
     "external": {
-     "label": "Entrada ou próximo stage"
+     "label": "Input or next stage"
     },
     "messagebus": {
      "label": "Subagents"
     },
     "cloud": {
-     "label": "A skill para"
+     "label": "The skill stops"
     },
     "frontend": {
-     "label": "Detalhe: o que cobre"
+     "label": "Detail: what it covers"
     }
    }
   },
@@ -36,7 +36,7 @@
  "lanes": [
   {
    "id": "stop",
-   "label": "Paradas",
+   "label": "Stops",
    "variant": "exception"
   },
   {
@@ -45,15 +45,15 @@
   },
   {
    "id": "ciclo",
-   "label": "Dentro de cada tarefa"
+   "label": "Inside each task"
   },
   {
    "id": "io",
-   "label": "Entrada e saída"
+   "label": "Input and output"
   },
   {
    "id": "secao",
-   "label": "Seção Implementation · anexada ao plano"
+   "label": "Implementation section · appended to the plan"
   }
  ],
  "mainPath": [
@@ -72,8 +72,8 @@
    "lane": "stop",
    "col": 0,
    "type": "cloud",
-   "label": "Plano sem aprovação",
-   "sublabel": "para",
+   "label": "Plan not approved",
+   "sublabel": "stops",
    "icon": "stop"
   },
   {
@@ -81,8 +81,8 @@
    "lane": "stop",
    "col": 2,
    "type": "cloud",
-   "label": "Desvio grande",
-   "sublabel": "para e pergunta",
+   "label": "Large deviation",
+   "sublabel": "stops and asks",
    "icon": "stop"
   },
   {
@@ -90,32 +90,32 @@
    "lane": "main",
    "col": 0,
    "type": "backend",
-   "label": "Resolver o plano",
-   "sublabel": "acha lint, tipos e testes"
+   "label": "Resolve the plan",
+   "sublabel": "finds lint, types, tests"
   },
   {
    "id": "baseline",
    "lane": "main",
    "col": 1,
    "type": "backend",
-   "label": "Baseline e branch",
-   "sublabel": "registra o que já falha"
+   "label": "Baseline and branch",
+   "sublabel": "records what already fails"
   },
   {
    "id": "tarefa",
    "lane": "main",
    "col": 2,
    "type": "backend",
-   "label": "Fazer uma tarefa",
-   "sublabel": "mudança + testes"
+   "label": "Do one task",
+   "sublabel": "change + tests"
   },
   {
    "id": "validar",
    "lane": "main",
    "col": 3,
    "type": "backend",
-   "label": "Validar",
-   "sublabel": "check, lint, tipos, testes"
+   "label": "Validate",
+   "sublabel": "check, lint, types, tests"
   },
   {
    "id": "commit",
@@ -123,15 +123,15 @@
    "col": 4,
    "type": "backend",
    "label": "Commit",
-   "sublabel": "um por tarefa"
+   "sublabel": "one per task"
   },
   {
    "id": "fechar",
    "lane": "main",
    "col": 5,
    "type": "backend",
-   "label": "Fechar",
-   "sublabel": "verificação + DoD"
+   "label": "Finish",
+   "sublabel": "verification + DoD"
   },
   {
    "id": "plano",
@@ -139,7 +139,7 @@
    "col": 0,
    "type": "database",
    "label": "{feature}-plan.md",
-   "sublabel": "aprovado"
+   "sublabel": "approved"
   },
   {
    "id": "review",
@@ -147,63 +147,63 @@
    "col": 4,
    "type": "external",
    "label": "/review-work",
-   "sublabel": "próximo stage"
+   "sublabel": "next stage"
   },
   {
    "id": "plano2",
    "lane": "io",
    "col": 5,
    "type": "database",
-   "label": "Plano atualizado",
-   "sublabel": "+ seção Implementation"
+   "label": "Updated plan",
+   "sublabel": "+ Implementation section"
   },
   {
    "id": "t-ler",
    "lane": "ciclo",
    "col": 1,
    "type": "frontend",
-   "label": "Ler de novo",
-   "sublabel": "arquivos e o padrão a espelhar"
+   "label": "Read again",
+   "sublabel": "the files and the pattern to mirror"
   },
   {
    "id": "t-mudar",
    "lane": "ciclo",
    "col": 2,
    "type": "frontend",
-   "label": "Mudar e testar",
-   "sublabel": "função nova, erros e bordas"
+   "label": "Change and test",
+   "sublabel": "new function, errors, boundaries"
   },
   {
    "id": "t-val",
    "lane": "ciclo",
    "col": 3,
    "type": "frontend",
-   "label": "Tudo verde",
-   "sublabel": "check, lint, tipos e testes"
+   "label": "All green",
+   "sublabel": "check, lint, types and tests"
   },
   {
    "id": "t-commit",
    "lane": "ciclo",
    "col": 4,
    "type": "frontend",
-   "label": "Commit e marcar",
-   "sublabel": "T3: título; hash no plano"
+   "label": "Commit and mark",
+   "sublabel": "T3: title; hash in the plan"
   },
   {
    "id": "i-tab",
    "lane": "secao",
    "col": 1,
    "type": "frontend",
-   "label": "Tabela por tarefa",
-   "sublabel": "commit, check, lint, testes"
+   "label": "Table per task",
+   "sublabel": "commit, check, lint, tests"
   },
   {
    "id": "i-desv",
    "lane": "secao",
    "col": 2,
    "type": "frontend",
-   "label": "Desvios",
-   "sublabel": "o plano dizia X, foi feito Y"
+   "label": "Deviations",
+   "sublabel": "the plan said X, Y was done"
   },
   {
    "id": "i-dod",
@@ -211,23 +211,23 @@
    "col": 3,
    "type": "frontend",
    "label": "Definition of Done",
-   "sublabel": "item a item, com evidência"
+   "sublabel": "item by item, with evidence"
   },
   {
    "id": "i-ver",
    "lane": "secao",
    "col": 4,
    "type": "frontend",
-   "label": "Verificação",
-   "sublabel": "o teste ponta a ponta e a saída"
+   "label": "Verification",
+   "sublabel": "the end-to-end check and output"
   },
   {
    "id": "i-herd",
    "lane": "secao",
    "col": 5,
    "type": "frontend",
-   "label": "Falhas herdadas",
-   "sublabel": "vermelho antes de começar"
+   "label": "Inherited failures",
+   "sublabel": "red before the work began"
   }
  ],
  "edges": [
@@ -260,13 +260,13 @@
    "id": "commit-fechar",
    "from": "commit",
    "to": "fechar",
-   "label": "acabaram as tarefas"
+   "label": "no tasks left"
   },
   {
    "id": "resolver-sem_aprov",
    "from": "resolver",
    "to": "sem_aprov",
-   "label": "não aprovado",
+   "label": "not approved",
    "variant": "security",
    "role": "error"
   },
@@ -274,7 +274,7 @@
    "id": "tarefa-desvio",
    "from": "tarefa",
    "to": "desvio",
-   "label": "muda a abordagem",
+   "label": "changes the approach",
    "variant": "security",
    "role": "error"
   },
@@ -282,7 +282,7 @@
    "id": "commit-tarefa",
    "from": "commit",
    "to": "tarefa",
-   "label": "próxima tarefa",
+   "label": "next task",
    "variant": "dashed",
    "role": "return"
   },
@@ -290,14 +290,14 @@
    "id": "fechar-plano2",
    "from": "fechar",
    "to": "plano2",
-   "label": "anexa",
+   "label": "appends",
    "variant": "emphasis"
   },
   {
    "id": "plano2-review",
    "from": "plano2",
    "to": "review",
-   "label": "entrega"
+   "label": "hands off"
   },
   {
    "id": "tarefa-t-mudar",
@@ -305,7 +305,7 @@
    "to": "t-mudar",
    "variant": "dashed",
    "role": "async",
-   "label": "por dentro"
+   "label": "inside"
   },
   {
    "id": "plano2-i-herd",
@@ -313,13 +313,13 @@
    "to": "i-herd",
    "variant": "dashed",
    "role": "async",
-   "label": "contém"
+   "label": "contains"
   }
  ],
  "groups": [
   {
    "id": "ciclo",
-   "label": "Repete para cada tarefa",
+   "label": "Repeats for each task",
    "lane": "main",
    "fromCol": 2,
    "toCol": 4,
@@ -327,7 +327,7 @@
   },
   {
    "id": "g-ciclo",
-   "label": "vermelho volta para a mudança, nunca avança",
+   "label": "red goes back to the change, never forward",
    "lane": "ciclo",
    "fromCol": 1,
    "toCol": 4,
@@ -335,7 +335,7 @@
   },
   {
    "id": "g-secao",
-   "label": "item não demonstrado é reportado como não cumprido",
+   "label": "an item not demonstrated is reported unmet",
    "lane": "secao",
    "fromCol": 1,
    "toCol": 5,
@@ -345,25 +345,25 @@
  "cards": [
   {
    "dot": "emerald",
-   "title": "Árvore sempre verde",
+   "title": "Tree always green",
    "items": [
-    "Validação vermelha volta para a mesma tarefa, nunca avança",
-    "Falha herdada do baseline é registrada, não corrigida em silêncio"
+    "A red validation goes back to the same task, never forward",
+    "A failure inherited from the baseline is recorded, not fixed silently"
    ]
   },
   {
    "dot": "rose",
-   "title": "O plano é o escopo",
+   "title": "The plan is the scope",
    "items": [
-    "O que não está no plano não entra no diff",
-    "Desvio pequeno é anotado na tarefa; desvio grande para a execução"
+    "Not in the plan means not in the diff",
+    "A small deviation is noted under the task; a large one stops the run"
    ]
   },
   {
    "dot": "violet",
    "title": "Subagents",
    "items": [
-    "Esta skill não usa subagents: ela mesma executa cada tarefa, em ordem"
+    "This skill uses no subagents: it runs each task itself, in order"
    ]
   }
  ]
