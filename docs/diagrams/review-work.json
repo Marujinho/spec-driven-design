@@ -2,7 +2,7 @@
  "schema_version": 2,
  "diagram_type": "workflow",
  "meta": {
-  "title": "/review-work: 13 checks, one clean-context subagent for each",
+  "title": "/review-work: 14 checks, one clean-context subagent for each",
   "locale": "en",
   "quality_profile": "showcase",
   "legend": {
@@ -84,7 +84,7 @@
    "col": 2,
    "type": "messagebus",
    "label": "Behavior",
-   "sublabel": "state and concurrency"
+   "sublabel": "state, concurrency, input"
   },
   {
    "id": "performance",
@@ -133,6 +133,14 @@
    "type": "messagebus",
    "label": "Extras",
    "sublabel": "each --check: rule or doc"
+  },
+  {
+   "id": "designsystem",
+   "lane": "sc",
+   "col": 1,
+   "type": "messagebus",
+   "label": "Design system",
+   "sublabel": "if a design system exists"
   },
   {
    "id": "traducoes",
@@ -299,9 +307,9 @@
    "role": "async"
   },
   {
-   "id": "disparar-traducoes",
+   "id": "disparar-designsystem",
    "from": "disparar",
-   "to": "traducoes",
+   "to": "designsystem",
    "variant": "dashed",
    "role": "async"
   }
@@ -312,6 +320,7 @@
    "title": "One subagent per area",
    "items": [
     "Each orange box is its own subagent, which handles only that check",
+    "Behavior also tries every request field with the wrong type and left out",
     "It gets only the diff, the PRD and its check's brief; it reads and reports, never edits",
     "All run in parallel, on Opus 5.5 or the model given in --model"
    ]
@@ -320,6 +329,7 @@
    "dot": "cyan",
    "title": "Conditional checks",
    "items": [
+    "Design system: its components and tokens, never overridden in the screen",
     "Figma: every frame is compared with the rendered screen",
     "Earlier PR: every comment gets a status with evidence"
    ]
@@ -354,7 +364,7 @@
    "id": "g-sc",
    "label": "N/A with a reason when it doesn't run",
    "lane": "sc",
-   "fromCol": 2,
+   "fromCol": 1,
    "toCol": 5,
    "variant": "dashed"
   }
